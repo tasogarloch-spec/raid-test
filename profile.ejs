@@ -1,0 +1,723 @@
+<% title = "My Profile - RaidBet"; %>
+<div class="profile-wrapper">
+  <!-- Header -->
+  <div class="profile-header">
+    <img src="<%= user.photos[2].value %>" alt="Avatar" class="profile-avatar">
+    <h2><%= user.displayName %></h2>
+  </div>
+
+  <!-- Stats -->
+  <div class="profile-stats">
+    <div class="stat-box deposited">
+      <div class="stat-value">$0.00</div> <!-- Replace with real DB data -->
+      <div class="stat-label">Deposited</div>
+    </div>
+    <div class="stat-box won">
+      <div class="stat-value">$0.00</div> <!-- Replace with real DB data -->
+      <div class="stat-label">Total Won</div>
+    </div>
+    <div class="stat-box profit" id="profitBox">
+      <div class="stat-value" id="profitValue">$0.00</div> <!-- Replace with real DB data -->
+      <div class="stat-label">Profit</div>
+    </div>
+  </div>
+
+  <!-- Trade URL -->
+  <div class="trade-section">
+    <h3>Save your Trade URL</h3>
+    <p>
+      Please make sure the trade URL is valid or we won’t be able to send you trade offers. <br>
+      You can find your trade URL 
+      <a href="https://steamcommunity.com/my/tradeoffers/privacy#trade_offer_access_url" 
+         target="_blank">here</a>.
+    </p>
+    <form id="trade-form" class="trade-form">
+      <input type="url" id="trade_url" name="trade_url" value="" placeholder="https://steamcommunity.com/tradeoffer/new/?partner=XXXX&token=YYYY" required>
+      <button type="submit">Save</button>
+    </form>
+
+    <!-- Inline Feedback -->
+    <div id="trade-feedback" class="feedback"></div>
+  </div>
+
+  <!-- Referral Code Section -->
+  <div class="referral-section">
+    <h3>🎁 Referral Code</h3>
+    <form id="referral-form" class="referral-form">
+      <input type="text" id="referral_code" name="referral_code" placeholder="Enter referral code" maxlength="20">
+      <button type="submit">Apply Code</button>
+    </form>
+    <div id="referral-feedback" class="feedback"></div>
+  </div>
+
+  <!-- Settings Section -->
+  <div class="settings-section">
+    <h3>Settings</h3>
+    <div class="settings-line">
+      <div class="setting-item">
+        <span>🎲 Double Down:</span>
+        <div class="toggle-switch" onclick="toggleDoubleDown()" id="doubleDownToggle">
+          <div class="toggle-slider"></div>
+        </div>
+      </div>
+      <div class="setting-item">
+        <span>✅ Verified:</span>
+        <button onclick="verifyAccount()" class="verify-btn">Verify</button>
+      </div>
+      <div class="setting-item">
+        <span>🔒 Account:</span>
+        <button onclick="selfBan()" class="self-ban-btn">Self Ban</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Battle History -->
+  <div class="history-section">
+    <h3>Battle History</h3>
+    <div class="history-table">
+      <div class="table-header">
+        <div>Winner</div>
+        <div>Amount</div>
+        <div>Chance</div>
+        <div>Gamemode</div>
+        <div>Result</div>
+      </div>
+      <div id="historyTableBody" class="table-body">
+        <!-- History rows populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+.profile-wrapper {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #2a2a3c;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+  color: #fff;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 12px;
+  border: 3px solid #dc3545;
+}
+.profile-header h2 {
+  margin: 0;
+}
+
+.profile-stats {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 35px;
+}
+.stat-box {
+  flex: 1;
+  min-width: 200px;
+  padding: 20px;
+  border-radius: 10px;
+  background: #22232e;
+  text-align: center;
+}
+.stat-value {
+  font-size: 22px;
+  font-weight: bold;
+}
+.stat-label {
+  font-size: 14px;
+  margin-top: 5px;
+}
+.stat-box.deposited { color: #ffd966; }
+.stat-box.won { color: #ffd966; }
+.stat-box.profit.positive { color: #28a745; }
+.stat-box.profit.negative { color: #dc3545; }
+
+.trade-section {
+  margin-top: 20px;
+}
+.trade-section h3 {
+  color: #dc3545;
+  margin-bottom: 10px;
+}
+.trade-section p {
+  font-size: 14px;
+  margin-bottom: 15px;
+  color: #fff;
+}
+.trade-section a {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.trade-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.trade-form input {
+  flex: 1;
+  min-width: 250px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #1e1f29;
+  color: #fff;
+}
+.trade-form button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #dc3545;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+}
+.trade-form button:hover {
+  background: #c82333;
+}
+
+.feedback {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.feedback .alert {
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.feedback .alert-success { background: #1e3b29; color: #00ff90; }
+.feedback .alert-danger { background: #3b1e1e; color: #ff5555; }
+
+/* Settings Section */
+.settings-section {
+  margin-bottom: 30px;
+  padding: 25px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #22232e 100%);
+  border-radius: 15px;
+  border: 2px solid #dc3545;
+  box-shadow: 0 4px 20px rgba(220, 53, 69, 0.2);
+}
+.settings-section h3 {
+  color: #dc3545;
+  margin-bottom: 25px;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+.settings-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Referral Section */
+.referral-section {
+  margin-top: 20px;
+}
+.referral-section h3 {
+  color: #dc3545;
+  margin-bottom: 10px;
+}
+.referral-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.referral-form input {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #1e1f29;
+  color: #fff;
+}
+.referral-form button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #28a745;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+}
+.referral-form button:hover {
+  background: #218838;
+}
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  background: rgba(42, 42, 60, 0.3);
+  border-radius: 10px;
+  border: 1px solid rgba(220, 53, 69, 0.3);
+  transition: all 0.3s ease;
+}
+.setting-item:hover {
+  background: rgba(42, 42, 60, 0.5);
+  border-color: rgba(220, 53, 69, 0.6);
+  transform: translateY(-2px);
+}
+.setting-item span {
+  color: #fff;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+  width: 70px;
+  height: 35px;
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  border-radius: 20px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+.toggle-switch:hover {
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.5);
+}
+.toggle-switch.active {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+}
+.toggle-switch.active:hover {
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.5);
+}
+.toggle-slider {
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, #fff, #f8f9fa);
+  border-radius: 50%;
+  position: absolute;
+  top: 2.5px;
+  left: 2.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.toggle-switch.active .toggle-slider {
+  transform: translateX(35px);
+}
+
+/* Verified Badge */
+.verified-badge {
+  padding: 5px 15px;
+  background: #28a745;
+  color: #fff;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Self Ban Button */
+.self-ban-btn {
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.self-ban-btn:hover {
+  background: linear-gradient(135deg, #c82333, #a71e2a);
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Verify Button */
+.verify-btn {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.verify-btn:hover {
+  background: linear-gradient(135deg, #20c997, #17a2b8);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.5);
+  transform: translateY(-2px);
+}
+
+/* History Section */
+.history-section {
+  margin-bottom: 30px;
+}
+.history-section h3 {
+  color: #dc3545;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+.history-table {
+  background: #202020;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.table-header {
+  background: #dc3545;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  gap: 10px;
+  font-weight: bold;
+  color: #fff;
+  font-size: 14px;
+}
+.table-body {
+  max-height: 300px;
+  overflow-y: auto;
+}
+.history-row {
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  gap: 10px;
+  border-bottom: 1px solid #444;
+  color: #fff;
+  font-size: 13px;
+}
+.history-row > div {
+  padding: 8px;
+  border-right: 1px solid #333;
+}
+.history-row > div:last-child {
+  border-right: none;
+}
+.history-row:last-child {
+  border-bottom: none;
+}
+.history-row:nth-child(even) {
+  background: rgba(255,255,255,0.05);
+}
+
+@media (max-width: 600px) {
+  .profile-stats { flex-direction: column; }
+  .settings-grid { grid-template-columns: 1fr; }
+  .table-header, .history-row { grid-template-columns: 1fr; }
+}
+</style>
+
+<script>
+// Trade URL form
+document.getElementById("trade-form").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const url = document.getElementById("trade_url").value.trim();
+  const feedback = document.getElementById("trade-feedback");
+
+  const resp = await fetch("/api/trade_url", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ trade_url: url })
+  });
+
+  const data = await resp.json();
+
+  if (data.success) {
+    feedback.innerHTML = `<div class="alert alert-success">✅ ${data.success}</div>`;
+  } else {
+    feedback.innerHTML = `<div class="alert alert-danger">⚠️ ${data.error}</div>`;
+  }
+});
+
+
+
+// Double Down Toggle
+function toggleDoubleDown() {
+  const toggle = document.getElementById('doubleDownToggle');
+  const isActive = toggle.classList.contains('active');
+  
+  fetch('/api/user/settings', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ doubleDown: !isActive })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      toggle.classList.toggle('active');
+    }
+  });
+}
+
+// Referral Code
+document.getElementById("referral-form").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const code = document.getElementById("referral_code").value.trim();
+  const feedback = document.getElementById("referral-feedback");
+
+  const resp = await fetch("/api/referral", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ referral_code: code })
+  });
+
+  const data = await resp.json();
+
+  if (data.success) {
+    feedback.innerHTML = `<div class="alert alert-success">✅ ${data.success}</div>`;
+  } else {
+    feedback.innerHTML = `<div class="alert alert-danger">⚠️ ${data.error}</div>`;
+  }
+});
+
+// Verify Account (check for Rust game)
+function verifyAccount() {
+  fetch('/api/user/verify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' }
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      alert('Account verified successfully!');
+      location.reload();
+    } else {
+      alert(data.error || 'Verification failed. Make sure you own Rust on Steam.');
+    }
+  });
+}
+
+// Self Ban
+function selfBan() {
+  if (confirm('Are you sure you want to ban your account? This action cannot be undone.')) {
+    fetch('/api/user/self-ban', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        alert('Account has been banned. You will be logged out.');
+        window.location.href = '/logout';
+      }
+    });
+  }
+}
+
+// Battle History System - RustyPot style
+function loadHistory() {
+  const tbody = document.getElementById('historyTableBody');
+  if (!tbody) return;
+  
+  // Show loading state
+  tbody.innerHTML = '<div style="padding: 20px; text-align: center; color: #666;">Loading battle history...</div>';
+  
+  // Load from localStorage immediately
+  const localHistory = JSON.parse(localStorage.getItem('battleHistory') || '[]');
+  if (localHistory.length > 0) {
+    displayHistory(localHistory);
+  }
+  
+  // Fetch from server with retry logic
+  const fetchHistory = (retries = 3) => {
+    fetch('/api/user/history')
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(data => {
+        const serverHistory = data.history || [];
+        if (serverHistory.length > 0) {
+          // Merge with local history, remove duplicates
+          const mergedHistory = mergeHistories(localHistory, serverHistory);
+          localStorage.setItem('battleHistory', JSON.stringify(mergedHistory));
+          displayHistory(mergedHistory);
+        } else if (localHistory.length === 0) {
+          displayHistory([]);
+        }
+      })
+      .catch(err => {
+        console.error('Failed to load server history:', err);
+        if (retries > 0) {
+          setTimeout(() => fetchHistory(retries - 1), 2000);
+        } else {
+          // Fallback to localStorage
+          displayHistory(localHistory);
+        }
+      });
+  };
+  
+  fetchHistory();
+}
+
+function mergeHistories(local, server) {
+  const merged = [...local];
+  server.forEach(serverEntry => {
+    if (!merged.find(localEntry => localEntry.id === serverEntry.id)) {
+      merged.push(serverEntry);
+    }
+  });
+  return merged.sort((a, b) => b.timestamp - a.timestamp).slice(0, 50);
+}
+
+function displayHistory(history) {
+  const tbody = document.getElementById('historyTableBody');
+  if (!tbody) return;
+  
+  tbody.innerHTML = '';
+  
+  if (history && history.length > 0) {
+    history.forEach(battle => {
+      const row = document.createElement('div');
+      row.className = 'history-row';
+      row.setAttribute('data-battle-id', battle.id);
+      
+      const profit = battle.profit || (battle.won ? (battle.amount - battle.userDeposit) : -battle.userDeposit);
+      const profitColor = profit >= 0 ? '#28a745' : '#dc3545';
+      const profitText = profit >= 0 ? `+$${(Math.abs(profit) / 100).toFixed(2)}` : `-$${(Math.abs(profit) / 100).toFixed(2)}`;
+      
+      const gamemodeDisplay = Array.isArray(battle.gamemode) 
+        ? `<div style="white-space: nowrap;">${battle.gamemode.map((avatar, index) => {
+            const isLast = index === battle.gamemode.length - 1;
+            const avatarCount = battle.gamemode.length;
+            const size = avatarCount >= 4 ? '36px' : '40px';
+            const margin = avatarCount >= 4 ? '6px' : '8px';
+            return `<img src="${avatar}" style="width: ${size}; height: ${size}; border-radius: 50%; margin-right: ${isLast ? '0' : margin}; border: 2px solid #dc3545;">`;
+          }).join('')}</div>`
+        : battle.gamemode;
+      
+      row.innerHTML = `
+        <div title="${battle.winner}">${battle.winner}</div>
+        <div>$${(battle.amount / 100).toFixed(2)}</div>
+        <div>${battle.chance}%</div>
+        <div>${gamemodeDisplay}</div>
+        <div style="color: ${battle.won ? '#28a745' : '#dc3545'}; font-weight: bold;">
+          ${battle.won ? 'WON' : 'LOST'}
+        </div>
+      `;
+      
+      // Make row clickable for replay
+      row.style.cursor = 'pointer';
+      row.style.transition = 'background-color 0.2s ease';
+      row.addEventListener('mouseenter', () => {
+        row.style.backgroundColor = 'rgba(220, 53, 69, 0.1)';
+      });
+      row.addEventListener('mouseleave', () => {
+        row.style.backgroundColor = '';
+      });
+      row.addEventListener('click', () => {
+        replayBattleFromHistory(battle);
+      });
+      
+      tbody.appendChild(row);
+    });
+  } else {
+    tbody.innerHTML = '<div style="padding: 20px; text-align: center; color: #666;">No battle history found</div>';
+  }
+  
+  // Update profit stats
+  updateProfitColor();
+}
+
+// Real-time history updates
+if (typeof io !== 'undefined') {
+  const socket = io();
+  
+  socket.on('battleHistoryUpdate', (historyEntry) => {
+    // Update display if this is current user's history
+    const currentHistory = JSON.parse(localStorage.getItem('battleHistory') || '[]');
+    const existingIndex = currentHistory.findIndex(h => h.id === historyEntry.id);
+    
+    if (existingIndex === -1) {
+      currentHistory.unshift(historyEntry);
+      currentHistory.splice(50); // Keep only last 50
+      localStorage.setItem('battleHistory', JSON.stringify(currentHistory));
+      
+      // Refresh display
+      displayHistory(currentHistory);
+    }
+  });
+  
+  socket.on('connect', () => {
+    console.log('Connected to battle history updates');
+  });
+}
+
+// Load user settings
+function loadSettings() {
+  fetch('/api/user/settings')
+    .then(res => res.json())
+    .then(data => {
+      if (data.doubleDown) {
+        document.getElementById('doubleDownToggle').classList.add('active');
+      }
+    })
+    .catch(err => console.log('Settings not available'));
+}
+
+// Update profit from battle history
+function updateProfitColor() {
+  const history = JSON.parse(localStorage.getItem('battleHistory') || '[]');
+  const totalProfit = history.reduce((sum, battle) => sum + (battle.profit || 0), 0);
+  
+  const profitBox = document.getElementById('profitBox');
+  const profitValueEl = document.getElementById('profitValue');
+  
+  profitBox.classList.remove('positive', 'negative');
+  
+  if (totalProfit > 0) {
+    profitBox.classList.add('positive');
+    profitValueEl.textContent = `$${(totalProfit / 100).toFixed(2)}`;
+  } else if (totalProfit < 0) {
+    profitBox.classList.add('negative');
+    profitValueEl.textContent = `-$${(Math.abs(totalProfit) / 100).toFixed(2)}`;
+  } else {
+    profitValueEl.textContent = '$0.00';
+  }
+}
+
+// Replay battle from history
+function replayBattleFromHistory(historyEntry) {
+  // Redirect to battle page with replay parameters
+  const battleUrl = `/battle?replay=${historyEntry.id}`;
+  window.open(battleUrl, '_blank');
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', () => {
+  loadSettings();
+  loadHistory();
+  updateProfitColor();
+  
+  // Load existing trade URL
+  fetch('/api/user')
+    .then(res => res.json())
+    .then(data => {
+      if (data.data && data.data.trade_url) {
+        document.getElementById('trade_url').value = data.data.trade_url;
+      }
+    })
+    .catch(err => console.log('Failed to load trade URL'));
+});
+</script>

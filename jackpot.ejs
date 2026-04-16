@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="en" style="background: #1a1a1a; margin: 0; padding: 0;">
+    <head>
+
+        <meta charset="UTF-8">
+        <script>
+            console.log('Made by geckoostrichbear@gmail.com')
+        </script>
+        <title>RustProfit.com - Jackpot</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="RustProfit.com | The best rust jackpot site!" property="og:description"/>
+        <meta name="keywords" content="RustProfit, RustProfit.com, Rust jackpot, Rust, rust skins, rust gambling, rust betting, jackpot, battles, coinflip, pot, profit, rust, rust steam game, rust betting website"/>
+        <link rel="icon" type="image/x-icon" href="/static/assets/bot.png">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <link rel="stylesheet" href="/static/css/style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+        <script src="/static/js/main.js"></script>
+        <script type="text/javascript">
+            window.$crisp = [];
+            window.CRISP_WEBSITE_ID = "7d429bd7-9d04-4d63-ae23-cc7cb0e45fa6";
+            (function() {
+                d = document;
+                s = d.createElement("script");
+                s.src = "https://client.crisp.chat/l.js";
+                s.async = 1;
+                d.getElementsByTagName("head")[0].appendChild(s);
+            }
+            )();
+        </script>
+        <script>
+            $crisp.push(['do', 'chat:hide']);
+        </script>
+        <link rel="preconnect" href="https://fonts.googleapis.com/">
+        <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wdth,wght@125,300..700&amp;family=Gloria+Hallelujah&amp;family=Luckiest+Guy&amp;family=Permanent+Marker&amp;display=swap" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js" integrity="" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script>
+            var jackpotjoin_audio = new Howl({
+                src: ['/static/assets/game-start-317318-cropped.mp3']
+            });
+            var jackpotroll_audio = new Howl({
+                src: ['/static/assets/game-start-6104.mp3']
+            });
+            var tradeoffer_audio = new Howl({
+                src: ['/static/assets/din-ding-89718.mp3']
+            });
+            var jackpotroll2_audio = new Howl({
+                src: ['/static/assets/winning-82808.mp3']
+            });
+            var battleroll_audio = new Howl({
+                src: ['/static/assets/good-6081.mp3']
+            });
+            var jackpot60_audio = new Howl({
+                src: ['/static/assets/video-game-music-loop-27629.mp3']
+            });
+        </script>
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-NHDH43D7N6"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+
+            gtag('config', 'G-NHDH43D7N6');
+        </script>
+    </head>
+    <body id="main" class="body" style="width: 100%; height: 100%; background: #1a1a1a; margin: 0; padding: 0;">
+        <div style="display: none">
+            <a href="/support"></a>
+            <a href="/provably-fair"></a>
+            <a href="/terms-of-service"></a>
+            <a href="/profile"></a>
+            <a href="/affiliate"></a>
+        </div>
+        <div>
+            <div style="padding-bottom: 10px; background-color: rgb(45 47 64 / 1); border: 1px solid rgb(64 67 92 / 1)">
+                <div class="_1000px_nav2">
+                    <div style="width: 100%; padding-top: 16px; display: flex; text-align: center; cursor: pointer; justify-content: left">
+                        <div style="; display: flex; justify-content: center; margin-left: 20px">
+                            <div>
+                                <a>
+                                    <img src="/static/assets/bot.png" style="height: 50px; width: 50px; margin-top: -10px">
+                                </a>
+                            </div>
+                            <div>
+                                <a href="/" style="text-decoration: none; font-size: 30px" class="hover_g luckiest-guy-regular">
+                                    RUST<a style="color: rgba(84, 113, 185, 1); text-decoration: none; font-size: 30px" href="/" class="luckiest-guy-regular">PROFIT</a>
+                                </a>
+                            </div>
+                        </div>
+                        <div style="display: flex; right: 5px; position: absolute; margin-top: -3px">
+                            <div id="logged_in_nav" style="display: <%= isAuthenticated ? 'block' : 'none' %>">
+                                <button class="btn btn-secondary" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: transparent; border: none">
+                                    <div style="display: flex">
+                                        <div>
+                                            <img class="user_image" style="height: 40px; width: 40px; margin-top: -5px; border-radius: 50%; border: 2px solid rgba(84, 113, 185, 0.9)" src="<%= isAuthenticated && userData ? userData.avatarUrl : '' %>">
+                                        </div>
+                                        <div style="padding-left: 10px; white-space: nowrap; font-size: 21px; margin-top: -3px" class="user_name _1000px_nav"><%= isAuthenticated && userData ? userData.username : '' %></div>
+                                        <div>
+                                            <svg style="height: 30px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000">
+                                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                                <g id="SVGRepo_iconCarrier">
+                                                    <title>drop-down</title>
+                                                    <desc>Created with sketchtool.</desc>
+                                                    <g id="directional" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                        <g id="drop-down" fill="#ffffff">
+                                                            <polygon id="Shape" points="5 8 12 16 19 8"></polygon>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </button>
+                                <ul class="dropdown-menu margin_10" aria-labelledby="dropdownMenuButton2" style="background-color: rgba(33, 33, 33,0.9); color: white; border: 2px solid rgba(84, 113, 185, 0.9); margin-left: -20px">
+                                    <li>
+                                        <a class="dropdown-item hover_b" style="font-size: 18px" onclick="Profile()">Profile</a>
+                                    </li>
+                                    <li class="_1000px_nav2">
+                                        <a onclick="GiftCards()" class="balance dropdown-item" style="font-weight: bold; background: linear-gradient(to right, lightgreen, lightblue);color: transparent;background-clip: text;display: inline-block">$0.00
+                                    </a>
+                                    </li>
+                                    <li class="medium_nav2">
+                                        <a onclick="Link('store')" class="dropdown-item" style="font-size: 18px; color: salmon; font-weight: bold">Store
+                                    </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item hover_b" style="font-size: 18px" onclick="Affiliate()">Affiliate</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item hover_b" style="font-size: 18px" onclick="ProvablyFair()">Provably Fair</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item hover_b" style="font-size: 18px" onclick="TOS()">Terms of Service</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item hover_b" style="font-size: 18px" onclick="$crisp.push(['do', 'chat:show']);$crisp.push(['do', 'chat:open']);">Support</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item hover_b" style="font-size: 18px" href="/logout">Logout</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div id="logged_out_nav" style="display: <%= isAuthenticated ? 'none' : 'block' %>"><a href="/auth/steam" style="width: 100%; font-size: 20px; display: flex;align-items: center; font-weight: bold;justify-content: center;height: 100%; cursor: pointer; text-decoration: none; color: white" class="hover_g">
+                                <svg style="margin-top: 2px; margin-right: 3px" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="25px" height="25px" viewBox="0 0 256 256" version="1.1" preserveAspectRatio="xMidYMid">
+                                    <g>
+                                        <path d="M127.778579,0 C60.4203546,0 5.24030561,52.412282 0,119.013983 L68.7236558,147.68805 C74.5451924,143.665561 81.5845466,141.322185 89.1497766,141.322185 C89.8324924,141.322185 90.5059824,141.340637 91.1702465,141.377541 L121.735621,96.668877 L121.735621,96.0415165 C121.735621,69.1388208 143.425688,47.2457835 170.088511,47.2457835 C196.751333,47.2457835 218.441401,69.1388208 218.441401,96.0415165 C218.441401,122.944212 196.751333,144.846475 170.088511,144.846475 C169.719475,144.846475 169.359666,144.83725 168.99063,144.828024 L125.398299,176.205276 C125.425977,176.786507 125.444428,177.367738 125.444428,177.939743 C125.444428,198.144443 109.160732,214.575753 89.1497766,214.575753 C71.5836817,214.575753 56.8868387,201.917832 53.5655182,185.163615 L4.40997549,164.654462 C19.6326942,218.967277 69.0834655,258.786219 127.778579,258.786219 C198.596511,258.786219 256,200.847629 256,129.393109 C256,57.9293643 198.596511,0 127.778579,0 Z M80.3519677,196.332478 L64.6033732,189.763644 C67.389592,195.63131 72.2239585,200.539484 78.6359521,203.233444 C92.4932392,209.064206 108.472481,202.430791 114.247888,188.435116 C117.043333,181.663313 117.061785,174.190342 114.294018,167.400086 C111.526251,160.609831 106.295171,155.31417 99.5879487,152.491048 C92.9176301,149.695603 85.7767911,149.797088 79.5031858,152.186594 L95.777656,158.976849 C105.999942,163.276114 110.834309,175.122157 106.571948,185.436702 C102.318812,195.751247 90.574254,200.631743 80.3519677,196.332478 Z M202.30901,96.0424391 C202.30901,78.1165345 187.85204,63.5211763 170.092201,63.5211763 C152.323137,63.5211763 137.866167,78.1165345 137.866167,96.0424391 C137.866167,113.968344 152.323137,128.554476 170.092201,128.554476 C187.85204,128.554476 202.30901,113.968344 202.30901,96.0424391 Z M145.938821,95.9870838 C145.938821,82.4988323 156.779242,71.5661525 170.138331,71.5661525 C183.506646,71.5661525 194.347066,82.4988323 194.347066,95.9870838 C194.347066,109.475335 183.506646,120.408015 170.138331,120.408015 C156.779242,120.408015 145.938821,109.475335 145.938821,95.9870838 Z" fill="#ffffff"></path>
+                                    </g>
+                                </svg>
+                                Login
+                            </a></div>
+                        </div>
+                    </div>
+                </div>
+                <div style="display: flex; width: 100%; padding: 18px 16px 0px;height: 60px; color: white; font-weight: bold; text-align: center">
+                    <div style="min-width: 3%; width: 3%" class="big_nav"></div>
+                    <div style="width: 100%; text-align: center; display: flex; font-size: 20px">
+                        <div style="width: 100%; margin-top: -3px; padding-left: 4%; font-size: 30px;align-items: center;justify-content: center;height: 100%; cursor: pointer" class="_1000px_nav">
+                            <div style="; display: flex">
+                                <div>
+                                    <a href="/">
+                                        <img src="/static/assets/bot.png" style="height: 50px; width: 50px; margin-top: -10px">
+                                    </a>
+                                </div>
+                                <div>
+                                    <a href="/" style="text-decoration: none" class="hover_g luckiest-guy-regular">
+                                        RUST<a style="text-decoration: none; " href="/" class="luckiest-guy-regular hover_g2">PROFIT</a>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="width: 100%" class="_1000px_nav">
+                            <div style="width: 100%; display: flex; padding-left: 40px">
+                                <div style="padding-right: 10px">
+                                    <a style="cursor: pointer" href="https://discord.gg/srJZPaVMSD" target="_blank">
+                                        <svg style="height: 30px; margin-top: 4px" viewBox="0 -28.5 256 256" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid" fill="#000000">
+                                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                            <g id="SVGRepo_iconCarrier">
+                                                <g>
+                                                    <path d="M216.856339,16.5966031 C200.285002,8.84328665 182.566144,3.2084988 164.041564,0 C161.766523,4.11318106 159.108624,9.64549908 157.276099,14.0464379 C137.583995,11.0849896 118.072967,11.0849896 98.7430163,14.0464379 C96.9108417,9.64549908 94.1925838,4.11318106 91.8971895,0 C73.3526068,3.2084988 55.6133949,8.86399117 39.0420583,16.6376612 C5.61752293,67.146514 -3.4433191,116.400813 1.08711069,164.955721 C23.2560196,181.510915 44.7403634,191.567697 65.8621325,198.148576 C71.0772151,190.971126 75.7283628,183.341335 79.7352139,175.300261 C72.104019,172.400575 64.7949724,168.822202 57.8887866,164.667963 C59.7209612,163.310589 61.5131304,161.891452 63.2445898,160.431257 C105.36741,180.133187 151.134928,180.133187 192.754523,160.431257 C194.506336,161.891452 196.298154,163.310589 198.110326,164.667963 C191.183787,168.842556 183.854737,172.420929 176.223542,175.320965 C180.230393,183.341335 184.861538,190.991831 190.096624,198.16893 C211.238746,191.588051 232.743023,181.531619 254.911949,164.955721 C260.227747,108.668201 245.831087,59.8662432 216.856339,16.5966031 Z M85.4738752,135.09489 C72.8290281,135.09489 62.4592217,123.290155 62.4592217,108.914901 C62.4592217,94.5396472 72.607595,82.7145587 85.4738752,82.7145587 C98.3405064,82.7145587 108.709962,94.5189427 108.488529,108.914901 C108.508531,123.290155 98.3405064,135.09489 85.4738752,135.09489 Z M170.525237,135.09489 C157.88039,135.09489 147.510584,123.290155 147.510584,108.914901 C147.510584,94.5396472 157.658606,82.7145587 170.525237,82.7145587 C183.391518,82.7145587 193.761324,94.5189427 193.539891,108.914901 C193.539891,123.290155 183.391518,135.09489 170.525237,135.09489 Z" fill="rgba(84, 113, 185, 0.9)" fill-rule="nonzero"></path>
+                                                </g>
+                                            </g>
+                                        </svg>
+                                    </a>
+                                </div>
+                                <div>
+                                    <a style="cursor: pointer" href="https://x.com/rustprofitcom" target="_blank">
+                                        <svg style="height: 27px; margin-top: 4px" xmlns="http://www.w3.org/2000/svg" fill="rgba(84, 113, 185, 0.9)" viewBox="0 0 16 16">
+                                            <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="width: 100%"></div>
+                        <div style="width: 100%"></div>
+                    </div>
+                    <div style="width: 100%; text-align: center; display: flex; font-size: 20px">
+                        <div style="width: 100%" class="medium_nav"></div>
+                        <div style="padding: 0px 15px; cursor: pointer; user-select: none" class="hover_g width_100_130" id="jackpot_title2" onclick="window.location.href='/jackpot'">
+                            <a style="font-size: 20px; text-decoration: none" id="jackpot_title" href="/jackpot">JACKPOT
+                </a>
+                            <div style="font-size: 16px; margin-top: -7px; color: rgba(117,150,229,0.7)" id="jackpot_stats">
+                                <a style=" text-decoration: none; color: rgba(117,150,229,0.7)" href="/jackpot">$0.00</a>
+                            </div>
+                        </div>
+                        <div style="padding: 0px 15px; cursor: pointer; user-select: none" class="hover_g width_100_130" id="battle_title2" onclick="Link('battle')">
+                            <a style="font-size: 20px; text-decoration: none" id="battle_title" href="/battles">BATTLES
+                </a>
+                            <div style="font-size: 16px; margin-top: -7px" id="battle_stats">
+                                <a style=" text-decoration: none; color: rgba(117,150,229,0.7)" href="/battles">$0.00</a>
+                            </div>
+                        </div>
+                        <div style="padding: 0px 15px; cursor: pointer; user-select: none" class="hover_g width_100_130" id="rewards_title2" onclick="Link('store')">
+                            <a style="font-size: 20px; text-decoration: none" id="upgrader_title" href="/store">STORE
+                </a>
+                            <div style="font-size: 16px; margin-top: -7px; color: rgba(117,150,229,0.7)">
+                                <a style=" text-decoration: none; background: linear-gradient(to right, salmon, turquoise);color: transparent;background-clip: text;display: inline-block; font-weight: bold" href="/store">New!</a>
+                            </div>
+                        </div>
+                        <div style="width: 100%" class="medium_nav"></div>
+                    </div>
+                    <div style="width: 100%; text-align: center; display: flex; font-size: 20px">
+                        <div style="width: 100%"></div>
+                        <div style="width: 100%"></div>
+                        <div style="width: 100%"></div>
+                        <div style="width: 100%"></div>
+                        <div style="display: flex">
+                            <div class="_1000px_nav" style="margin-top: 2px">
+                                <div id="logged_in_balance" style="display: <%= isAuthenticated ? 'block' : 'none' %>; background-color: #1d2021; border: 1px solid lightgreen; font-weight: bold; font-size: 17px; margin-right: 10px" class="btn" onclick="GiftCards()">
+                                    <div style="display: flex; ">
+                                        <div style="color: lightgreen">+</div>
+                                        <div class="balance" style="background: linear-gradient(to right, lightgreen, lightblue);color: transparent;background-clip: text;display: inline-block">$<%= isAuthenticated && userData ? (userData.balance / 100).toFixed(2) : '0.00' %></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="_1000px_nav">
+                                <div style="margin-top: 0px; margin-left: -5%; display: flex">
+                                    <div id="logged_in_dropdown" style="display: <%= isAuthenticated ? 'block' : 'none' %>">
+                                        <button class="btn btn-secondary" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: transparent; border: none">
+                                            <div style="display: flex">
+                                                <div>
+                                                    <img class="user_image" style="height: 40px; width: 40px; margin-top: -5px; border-radius: 50%; border: 2px solid rgba(84, 113, 185, 0.9)" src="<%= isAuthenticated && userData ? userData.avatarUrl : '' %>">
+                                                </div>
+                                                <div style="padding-left: 10px; white-space: nowrap; font-size: 21px; margin-top: -3px" class="user_name _1000px_nav"><%= isAuthenticated && userData ? userData.username : '' %></div>
+                                                <div>
+                                                    <svg style="height: 30px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000">
+                                                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                                        <g id="SVGRepo_iconCarrier">
+                                                            <title>drop-down</title>
+                                                            <desc>Created with sketchtool.</desc>
+                                                            <g id="directional" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                                <g id="drop-down" fill="#ffffff">
+                                                                    <polygon id="Shape" points="5 8 12 16 19 8"></polygon>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                        </button>
+                                        <ul class="dropdown-menu margin_10" aria-labelledby="dropdownMenuButton1" style="background-color: rgba(33, 33, 33,0.9); color: white; border: 2px solid rgba(84, 113, 185, 0.9); margin-left: -20px">
+                                            <li>
+                                                <a class="dropdown-item hover_b" style="font-size: 18px" onclick="Profile()">Profile</a>
+                                            </li>
+                                            <li class="_1000px_nav2">
+                                                <a onclick="GiftCards()" class="balance dropdown-item" style="background: linear-gradient(to right, lightgreen, lightblue);color: transparent;background-clip: text;display: inline-block">$0.00
+                                    </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item hover_b" style="font-size: 18px; color: salmon; font-weight: bold" onclick="Link('store')">Store</a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item hover_b" style="font-size: 18px" onclick="Affiliate()">Affiliate</a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item hover_b" style="font-size: 18px" onclick="ProvablyFair()">Provably Fair</a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item hover_b" style="font-size: 18px" onclick="TOS()">Terms of Service</a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item hover_b" style="font-size: 18px" onclick="$crisp.push(['do', 'chat:show']);$crisp.push(['do', 'chat:open']);">Support</a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item hover_b" style="font-size: 18px" href="/logout">Logout</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div id="logged_out_mobile_nav" style="display: <%= isAuthenticated ? 'none' : 'block' %>"><a href="/auth/steam" style="width: 100%; font-size: 20px; margin-left: -40%; font-weight: bold;  display: flex;align-items: center;justify-content: center;height: 100%; cursor: pointer; text-decoration: none; color: white" class="hover_g">
+                                        <svg style="margin-top: 2px; margin-right: 3px;" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="25px" height="25px" viewBox="0 0 256 256" version="1.1" preserveAspectRatio="xMidYMid">
+                                            <g>
+                                                <path d="M127.778579,0 C60.4203546,0 5.24030561,52.412282 0,119.013983 L68.7236558,147.68805 C74.5451924,143.665561 81.5845466,141.322185 89.1497766,141.322185 C89.8324924,141.322185 90.5059824,141.340637 91.1702465,141.377541 L121.735621,96.668877 L121.735621,96.0415165 C121.735621,69.1388208 143.425688,47.2457835 170.088511,47.2457835 C196.751333,47.2457835 218.441401,69.1388208 218.441401,96.0415165 C218.441401,122.944212 196.751333,144.846475 170.088511,144.846475 C169.719475,144.846475 169.359666,144.83725 168.99063,144.828024 L125.398299,176.205276 C125.425977,176.786507 125.444428,177.367738 125.444428,177.939743 C125.444428,198.144443 109.160732,214.575753 89.1497766,214.575753 C71.5836817,214.575753 56.8868387,201.917832 53.5655182,185.163615 L4.40997549,164.654462 C19.6326942,218.967277 69.0834655,258.786219 127.778579,258.786219 C198.596511,258.786219 256,200.847629 256,129.393109 C256,57.9293643 198.596511,0 127.778579,0 Z M80.3519677,196.332478 L64.6033732,189.763644 C67.389592,195.63131 72.2239585,200.539484 78.6359521,203.233444 C92.4932392,209.064206 108.472481,202.430791 114.247888,188.435116 C117.043333,181.663313 117.061785,174.190342 114.294018,167.400086 C111.526251,160.609831 106.295171,155.31417 99.5879487,152.491048 C92.9176301,149.695603 85.7767911,149.797088 79.5031858,152.186594 L95.777656,158.976849 C105.999942,163.276114 110.834309,175.122157 106.571948,185.436702 C102.318812,195.751247 90.574254,200.631743 80.3519677,196.332478 Z M202.30901,96.0424391 C202.30901,78.1165345 187.85204,63.5211763 170.092201,63.5211763 C152.323137,63.5211763 137.866167,78.1165345 137.866167,96.0424391 C137.866167,113.968344 152.323137,128.554476 170.092201,128.554476 C187.85204,128.554476 202.30901,113.968344 202.30901,96.0424391 Z M145.938821,95.9870838 C145.938821,82.4988323 156.779242,71.5661525 170.138331,71.5661525 C183.506646,71.5661525 194.347066,82.4988323 194.347066,95.9870838 C194.347066,109.475335 183.506646,120.408015 170.138331,120.408015 C156.779242,120.408015 145.938821,109.475335 145.938821,95.9870838 Z" fill="#ffffff"></path>
+                                            </g>
+                                        </svg>
+                                        Login
+                                    </a></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="min-width: 3%; width: 3%" class="big_nav"></div>
+                </div>
+            </div>
+        </div>
+        <div>
+            <div class="modal fade" id="Trade" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                <div class="modal-dialog" tabindex="-1" aria-labelledby="exampleModalLabel">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-radius: 0">
+                            <h1 class="modal-title fs-5" style="color: white; text-align: center; margin: 0" id="tradeoffertitle1">Deposit</h1>
+                            <button id="TradeOfferClose2" type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white"></button>
+                        </div>
+                        <div class="modal-body container-fluid" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-top: unset; color: white">
+                            <div style="padding: 1%; font-size: 22px; width: 100%; text-align: center">
+                                <div id="tradeoffertext" style="padding-bottom: 10px">Accept your Trade below
+                            </div>
+                                <div class="btn" style="background-color: #5471b9; width: 75%; font-size: 22px" id="tradeoffer" onclick="AcceptTradeOffer(id_)">Accept
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="ViewBattle" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                <div class="modal-dialog modal-xl" tabindex="-1" aria-labelledby="exampleModalLabel" style="max-width: 1100px">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-radius: 0;">
+                            <h1 class="modal-title fs-5" id="battle_title_id" style="color: white; text-align: center; margin: 0; margin-left: 30px; position: absolute; z-index: 8">Battle</h1>
+                            <div style="text-align: right; position: absolute; left: 15px" id="battle_link">
+                                <svg onclick="GameCopy(\'battles\', 1)" style="height: 25px; cursor: pointer" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g id="SVGRepo_iconCarrier">
+                                        <path d="M10.0464 14C8.54044 12.4882 8.67609 9.90087 10.3494 8.22108L15.197 3.35462C16.8703 1.67483 19.4476 1.53865 20.9536 3.05046C22.4596 4.56228 22.3239 7.14956 20.6506 8.82935L18.2268 11.2626" stroke="white" stroke-width="1.5" stroke-linecap="round"></path>
+                                        <path d="M13.9536 10C15.4596 11.5118 15.3239 14.0991 13.6506 15.7789L11.2268 18.2121L8.80299 20.6454C7.12969 22.3252 4.55237 22.4613 3.0464 20.9495C1.54043 19.4377 1.67609 16.8504 3.34939 15.1706L5.77323 12.7373" stroke="white" stroke-width="1.5" stroke-linecap="round"></path>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div id="battle_count_main" style="position: absolute; margin-top: 5px; text-align: left; right: 44px; ">
+                                <div data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Live viewer count" style="font-size: 18px; color: white; display: flex; font-weight: bold">
+                                    <div style="margin-left: -5px; margin-top: -2px; color: #5471b9" id="battle_count">0
+                                </div>
+                                    <div style="margin-top: -4px">
+                                        <svg style="height: 30px" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                            <g id="SVGRepo_iconCarrier">
+                                                <path d="M5 21C5 17.134 8.13401 14 12 14C15.866 14 19 17.134 19 21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="#5471B9FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white; z-index: 9" id="ViewBattleClose"></button>
+                        </div>
+                        <div class="modal-body container-fluid" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-top: unset; color: white">
+                            <div style="padding: 0.5%">
+                                <div style="height: 75px" class="loader_ody" id="attle_loader">
+                                    <div class="loader alt"></div>
+                                </div>
+                            </div>
+                            <div id="battle_error" style="font-size: 22px; text-align: center; display: none">This Battle game does not exist
+                        </div>
+                            <div style="padding: 0.5%" id="attle_main">
+                                <div id="roll_content" class="fade-in">
+                                    <div style="position: absolute; left: 50%; right: 50%; border: 1px solid red; height: 100px; z-index: 10; margin-top: 10px" id="roll_line"></div>
+                                    <div style="display: flex; flex-direction: row; align-items: center; justify-content: center">
+                                        <div id="roll_game_main" style="width: 100%;
+    height: 120px;
+    overflow: hidden;
+    border-radius: 12px;
+    position: relative;
+    background: rgb(20, 23, 30);
+    border: 1px solid #5471b9;
+    display: flex
+;
+    -webkit-box-pack: center;
+    justify-content: center">
+                                            <div id="roll_game" style="width: 100%;
+    height: 100%;
+    display: flex
+;
+    -webkit-box-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    align-items: center;
+    position: absolute; cursor: pointer" onclick="BattleReplay()"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="game_message" style="font-size: 20px" class="fade-in">Waiting for players to join
+                            </div>
+                                <div class="flex_or_block2 fade-in" style="padding: 35px 0; min-height: 500px; overflow-y: hidden" id="game_items"></div>
+                                <div id="game_cancel" style="font-size: 20px; padding-bottom: 10px"></div>
+                                <div style="width: 100%; text-align: center; padding-top: 10px; font-size: 14px; font-weight: bold" class="fade-in">
+                                    <div id="game_id"></div>
+                                    <div id="game_hash" style="word-wrap: break-word;"></div>
+                                    <div id="game_mod"></div>
+                                    <div id="game_ticket"></div>
+                                    <div id="game_time"></div>
+                                    <div id="game_verify">
+                                        Verify this <a style="color: #5471b9; cursor: pointer" onclick="ProvablyFairGame()">here</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="Inventory" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                <div class="modal-dialog modal-xl" tabindex="-1" aria-labelledby="exampleModalLabel" style="max-width: 1000px">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-radius: 0">
+                            <h1 class="modal-title fs-5" id="InventoryTitle" style="color: white; text-align: center; margin: 0; position: absolute; z-index: 8">Join Game</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white; z-index: 9" id="inventory_close"></button>
+                        </div>
+                        <div class="modal-body container-fluid" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-top: unset; color: white">
+                            <div style="padding: 0.5%">
+                                <div style="padding: 5px 10px">
+                                    <div style="display: none" id="inventory_pos">
+                                        <div style="font-size: 20px" id="inventory_text"></div>
+                                        <div class="slidecontainer" style="padding-top: 5px" id="create_game_slider">
+                                            <input autocomplete="off" type="range" min="200" max="500" value="200" class="slider" id="myRange">
+                                        </div>
+                                        <div style="justify-content: center; justify-items: center">
+                                            <div class="flex_or_block3" style="padding-top: 10px; width: 100%; overflow: auto; display: flex; flex-flow: wrap; justify-content: center; align-content: flex-start" id="inventory_players">
+                                                <div style="margin: 3px" id="position_select1">
+                                                    <svg style="height: 85px; position: absolute" viewbox="0 0 100 100">
+                                                        <path class="game_345345_user_1" d="M 50,50 m 0,-48.5 a 48.5,48.5 0 1 1 0,97 a 48.5,48.5 0 1 1 0,-97" stroke="rgba(255,127,80,0.8)" stroke-width="4" fill="rgba(0, 0, 0, 0)" style="stroke-dasharray: 304.844, 304.844; stroke-dashoffset: 0;"></path>
+                                                    </svg>
+                                                </div>
+                                                <div style="margin: 3px" id="position_select2">
+                                                    <svg style="height: 85px; position: absolute" viewbox="0 0 100 100">
+                                                        <path d="M 50,50 m 0,-48.5 a 48.5,48.5 0 1 1 0,97 a 48.5,48.5 0 1 1 0,-97" stroke="rgba(34,139,34, 0.8)" stroke-width="4" fill="rgba(0, 0, 0, 0)" style="stroke-dasharray: 304.844, 304.844; stroke-dashoffset: 0;"></path>
+                                                    </svg>
+                                                </div>
+                                                <div style="margin: 3px; justify-content: center; display: flex" id="position_select3" onclick="PositionSelect(3)">
+                                                    <div class="hover_green" style="height: 85px; width: 85px; border-radius: 50%; border: 2px solid rgba(84, 113, 185, 0.9); cursor: pointer"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div style="padding: 25px 4%; width: 100%; display: flex; justify-content: center">
+                                        <div class="flex_or_block3" style="width: 100%; justify-content: center">
+                                            <div style="width: 100%; min-width: 250px; max-width: 500px; position: relative; display: flex">
+                                                <div style="width: 100%">
+                                                    <input autocomplete="off" style="background-color:rgba(31,31,31, 0.7); border: 3px solid rgba(84, 113, 185, 0.9); color: white; border-radius: 5px; padding-left: 15px; height: 40px; width: 100%; font-size: 18px" type="text" id="inventory_search" placeholder="Search items..." oninput="InventorySearch()">
+                                                </div>
+                                                <div style="position: absolute; right: 0">
+                                                    <span style="background-color: rgba(84, 113, 185, 1); height: 40px; font-size: 16px; font-weight: bold; border-radius: 5px" class="btn hover_w2">
+                                                        <div style="display: flex">
+                                                            <div>$
+                                                    </div>
+                                                            <div>
+                                                                <a id="inventory_total">0.00</a>
+                                                            </div>
+                                                        </div>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div style="height: 100px" class="loader_ody" id="inventory_loader">
+                                        <div class="loader alt"></div>
+                                    </div>
+                                    <div style="height: 100px; font-size: 18px; margin-top: 90px" id="inventory_errormessage">
+                                        Your Inventory is currently unavailable. check that it's public <a style="color: #5471b9" href="https://steamcommunity.com/id/me/edit/settings">here</a>
+                                    </div>
+                                    <div style="padding: 10px 4%;">
+                                        <div style="border-radius: 5px; padding-bottom: 20px">
+                                            <div id="inventory_data_tooltips">
+                                                <div id="inventory_data" style="max-height: 500px; padding-bottom: 10px;overflow: auto;display: flex;flex-direction: row;flex-wrap: wrap;justify-content: center;align-items: center;color: #000;"></div>
+                                            </div>
+                                            <div class="flex_or_block3" style="width: 100%; padding-top: 10px; border-top: 1px solid rgba(84, 113, 185, 0.9); justify-content: right;">
+                                                <div data-bs-dismiss="modal" style="background-color: rgba(84, 113, 185, 0.9); width: 100%; max-width: 90px; font-size: 16px; font-weight: bold; border-radius: 5px" class="btn hover_w2">
+                                                    <a>Close</a>
+                                                </div>
+                                                <div id="auto_select2" style="padding: 5px"></div>
+                                                <div style="display: none; background-color: rgba(84, 113, 185, 0.9); width: 100%; max-width: 125px; font-size: 16px; font-weight: bold; border-radius: 5px" class="btn hover_w2" id="auto_select">
+                                                    <a>Auto Select</a>
+                                                </div>
+                                                <div style="padding: 5px"></div>
+                                                <div onclick="Deposit()" id="inventory_select_total" style="background-color: rgba(84, 113, 185, 0.9); white-space: nowrap;font-size: 16px; font-weight: bold; border-radius: 5px" class="btn hover_w2">
+                                                    <a>Deposit $1200.62</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="TradeLoader" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                <div class="modal-dialog modal-xl" tabindex="-1" aria-labelledby="exampleModalLabel" style="max-width: 600px">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-radius: 0">
+                            <h1 class="modal-title fs-5" id="TradeLoaderTitle" style="color: white; text-align: center; margin: 0; position: absolute; z-index: 8">Depositing</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white; z-index: 9" id="tradeloader_close"></button>
+                        </div>
+                        <div class="modal-body container-fluid" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-top: unset; color: white">
+                            <div style="padding: 0.5%">
+                                <div style="height: 75px" class="loader_ody" id="inventory_loader0">
+                                    <div class="loader alt"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="TradeLoader2" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                <div class="modal-dialog modal-xl" tabindex="-1" aria-labelledby="exampleModalLabel" style="max-width: 600px">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-radius: 0">
+                            <h1 class="modal-title fs-5" id="TradeLoaderTitle2" style="color: white; text-align: center; margin: 0; position: absolute; z-index: 8">Withdrawing</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white; z-index: 9" id="tradeloader_close2"></button>
+                        </div>
+                        <div class="modal-body container-fluid" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-top: unset; color: white">
+                            <div style="padding: 0.5%">
+                                <div style="height: 75px" class="loader_ody" id="inventory_loader1">
+                                    <div class="loader alt"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="Profile" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                <div class="modal-dialog modal-xl" tabindex="-1" aria-labelledby="exampleModalLabel" style="max-width: 800px;  ">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-radius: 0">
+                            <h1 class="modal-title fs-5" id="ProfileTitle" style="color: white; text-align: center; margin: 0; position: absolute; z-index: 8">Profile</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white; z-index: 9" id="profile_close"></button>
+                        </div>
+                        <div class="modal-body container-fluid" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-top: unset; color: white">
+                            <div style="padding: 0.5%">
+                                <div style="justify-content: center" class="flex_or_block2">
+                                    <div style="margin-top: -7px">
+                                        <div class="user_name" style="font-size: 20px; text-align: center"></div>
+                                        <div>
+                                            <img class="user_image" style="height: 185px; border: 2px solid rgba(84, 113, 185, 0.9)" src="<%= isAuthenticated && userData ? userData.avatarUrl : '' %>">
+                                        </div>
+                                    </div>
+                                    <div style="width: 35px"></div>
+                                    <div>
+                                        <div style="font-size: 16px; margin-top: 33px; justify-content: center" class="flex_or_block3">
+                                            <div style="min-width: 165px">
+                                                <div style="background-color:#6e6e6e ; text-align:center;color:#000;padding-bottom:10px;padding-top:20px;">
+                                                    <h1 id="user_deposited">$0.00</h1>
+                                                    <h1>Deposited</h1>
+                                                </div>
+                                            </div>
+                                            <div style="width: 25px"></div>
+                                            <div style="min-width: 165px">
+                                                <div style="background-color:#6e6e6e ; text-align:center;color:#000;padding-bottom:10px;padding-top:20px;">
+                                                    <h1 id="user_won">$0.00</h1>
+                                                    <h1>Total won</h1>
+                                                </div>
+                                            </div>
+                                            <div style="width: 25px"></div>
+                                            <div style="min-width: 165px">
+                                                <div style="background-color:#6e6e6e ; text-align:center;color:#000;padding-bottom:10px;padding-top:20px;">
+                                                    <h1 id="user_profit" style="color:green;">$0.00</h1>
+                                                    <h1 style="">Profit</h1>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="padding-top: 10px">
+                                    <div style="font-size: 23px; text-align: left">Save your Trade URL
+                                </div>
+                                    <div style="font-size: 14px; text-align: left">
+                                        Make sure the trade url is valid, otherwise we will not be able to send you trade offers. You can find your trade url
+                                    <a href="https://steamcommunity.com/id/me/tradeoffers/privacy" style="color: #5471b9" target="_blank">here</a>
+                                    </div>
+                                    <div>
+                                        <div style=" width: 100%; padding-top: 5px; display: flex">
+                                            <div style="width: 100%">
+                                                <input autocomplete="off" style="background-color:rgba(31,31,31, 0.7); border: 3px solid rgba(84, 113, 185, 0.9); color: white; border-radius: 5px; padding-left: 15px; height: 37px; width: 100%; font-size: 17px; padding-top: 2px" type="text" id="trade_url" placeholder="Enter trade url">
+                                            </div>
+                                            <div style="min-width: 59px">
+                                                <span onclick="SaveTradeUrl()" style="background-color: rgba(84, 113, 185, 0.9); font-size: 15px; font-weight: bold; border-radius: 5px" class="btn hover_w2" id="trade_url_tn">
+                                                    <a>
+                                                        <svg style="height: 22px; width: 22px" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#000000">
+                                                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                                            <g id="SVGRepo_iconCarrier">
+                                                                <title></title>
+                                                                <g id="Complete">
+                                                                    <g id="tick">
+                                                                        <polyline fill="none" points="3.7 14.3 9.6 19 20.3 5" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </svg>
+                                                    </a>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex_or_block2" style="width: 100%; margin-top: 10px">
+                                    <div style="justify-content: left; width: 100%" class="flex_or_block">
+                                        <div style="width: 100%; max-width: 400px" class="width_padding10">
+                                            <div style="text-align: left; font-size: 23px; padding-top: 4px">Referral code
+                                </div>
+                                            <div style=" width: 100%; padding-top: 5px; display: flex">
+                                                <div style="width: 100%; max-width: 300px; display: flex; padding-top: 3px; position: relative">
+                                                    <div style="width: 100%">
+                                                        <input autocomplete="off" style="background-color:rgba(31,31,31, 0.7); border: 3px solid rgba(84, 113, 185, 0.9); color: white; border-radius: 5px; padding-left: 15px; height: 37px; width: 100%; font-size: 17px; padding-top: 2px" type="text" id="affiliate_set" placeholder="Enter code">
+                                                    </div>
+                                                    <div style="position: absolute; right: 0">
+                                                        <span onclick="SetAffiliate()" style="background-color: rgba(84, 113, 185, 0.9); font-size: 15px; font-weight: bold; border-radius: 5px" class="btn hover_w2" id="affiliate_set_tn">
+                                                            <a>Claim
+                                                </a>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div style="justify-content: right; width: 175%" class="flex_or_block">
+                                        <div style="width: 100%; max-width: 400px" class="width_padding10">
+                                            <div style="text-align: left; font-size: 23px; padding-top: 4px">Settings
+                                </div>
+                                            <div style=" width: 100%; padding-top: 5px; display: flex">
+                                                <div style="width: 100%; max-width: 400px; display: flex; position: relative">
+                                                    <div style="display:flex;">
+                                                        <div style="padding: 3px">
+                                                            <div onclick="DoubleDown(this)" style="background-color: rgba(84, 113, 185, 0.9); font-size: 15px; font-weight: bold; border-radius: 5px" class="btn hover_w2">
+                                                                <a id="double_down_message">Double Down: On
+                                                </a>
+                                                            </div>
+                                                        </div>
+                                                        <div style="padding: 3px; display: none">
+                                                            <div onclick="Connect()" style="background-color: rgba(84, 113, 185, 0.9); font-size: 15px; font-weight: bold; border-radius: 5px" class="btn hover_w2">
+                                                                <a>Connect
+                                                    </a>
+                                                            </div>
+                                                        </div>
+                                                        <div style="padding: 3px">
+                                                            <div onclick="SelfBan()" style="background-color: rgba(84, 113, 185, 0.9); font-size: 15px; font-weight: bold; border-radius: 5px" class="btn hover_w2">
+                                                                <a>Self Ban
+                                                    </a>
+                                                            </div>
+                                                        </div>
+                                                        <div style="padding: 3px">
+                                                            <div onclick="Verify()" style="background-color: rgba(84, 113, 185, 0.9); font-size: 15px; font-weight: bold; border-radius: 5px" class="btn hover_w2" id="verify_btn">
+                                                                <a>Verify
+                                                    </a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="width: 100%; padding-top: 25px">
+                                    <div style="display: flex">
+                                        <div style="display: flex; justify-content: left; width: 100%">
+                                            <div class="btn hover_w2" id="my_history_back" style="background-color: #5471b9; font-weight: bold" onclick="UserHistoryBack(this)">
+                                                <svg style="width: 30px; height: 30px" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                                    <g id="SVGRepo_iconCarrier">
+                                                        <path d="M16.1795 3.26875C15.7889 2.87823 15.1558 2.87823 14.7652 3.26875L8.12078 9.91322C6.94952 11.0845 6.94916 12.9833 8.11996 14.155L14.6903 20.7304C15.0808 21.121 15.714 21.121 16.1045 20.7304C16.495 20.3399 16.495 19.7067 16.1045 19.3162L9.53246 12.7442C9.14194 12.3536 9.14194 11.7205 9.53246 11.33L16.1795 4.68297C16.57 4.29244 16.57 3.65928 16.1795 3.26875Z" fill="#ffffff"></path>
+                                                    </g>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <div style="display: flex; justify-content: right; width: 100%">
+                                            <div class="btn hover_w2" id="my_history_next" style="background-color: #5471b9; font-weight: bold" onclick="UserHistoryNext(this)">
+                                                <svg style="width: 30px; height: 30px; rotate: 180deg" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                                    <g id="SVGRepo_iconCarrier">
+                                                        <path d="M16.1795 3.26875C15.7889 2.87823 15.1558 2.87823 14.7652 3.26875L8.12078 9.91322C6.94952 11.0845 6.94916 12.9833 8.11996 14.155L14.6903 20.7304C15.0808 21.121 15.714 21.121 16.1045 20.7304C16.495 20.3399 16.495 19.7067 16.1045 19.3162L9.53246 12.7442C9.14194 12.3536 9.14194 11.7205 9.53246 11.33L16.1795 4.68297C16.57 4.29244 16.57 3.65928 16.1795 3.26875Z" fill="#ffffff"></path>
+                                                    </g>
+                                                </svg>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="overflow-x: scroll">
+                                    <table class="table table-bordered" style="background-color: white" id="user_history"></table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="TOS" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                <div class="modal-dialog modal-xl" tabindex="-1" aria-labelledby="exampleModalLabel" style="max-width: 1000px">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-radius: 0">
+                            <h1 class="modal-title fs-5" id="TOSTitle" style="color: white; text-align: center; margin: 0; position: absolute; z-index: 8; font-size: 20px">Terms of Service</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white; z-index: 9" id="tos_close"></button>
+                        </div>
+                        <div class="modal-body container-fluid" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-top: unset; color: white">
+                            <div style="padding: 5%; text-align: left">
+                                <div style="font-size: 18px; text-decoration: underline">
+                                    <b>General Terms of Service</b>
+                                </div>
+                                <div style="padding-top: 10px">
+                                    <div style="font-size: 16px; padding-top: 6px">
+                                        1. <b>Introduction</b>
+                                        Welcome to RustProfit ("we," "us," "our"). By accessing or using our website and services (the "Service"), you agree to comply with and be bound by the following Terms of Service (the "Terms"). If you do not agree to these Terms, do not access or use the Service.
+                                
+                                    </div>
+                                    <div style="font-size: 16px; padding-top: 6px">
+                                        2. <b>Eligibility</b>
+                                        You must be at least 18 years old to use our Service. By accessing or using the Service, you confirm that you are of legal age in your jurisdiction. If you are underage or located in a jurisdiction where gambling is prohibited, you are not authorized to use our Service.
+                                
+                                    </div>
+                                    <div style="font-size: 16px; padding-top: 6px">
+                                        3. <b>Responsible Gambling</b>
+                                        We encourage responsible gambling. If you feel that you may have a gambling problem, we urge you to seek help. We provide resources and <a href="https://www.gambleaware.org/" target="_blank" style="color: #5471b9">links</a>
+                                        to responsible gambling organizations. When the fun stops, stop. You may also set limits on your account deposits.
+                                
+                                    </div>
+                                    <div style="font-size: 16px; padding-top: 6px">
+                                        4. <b>Provably Fair System</b>
+                                        We use a provably fair system to ensure transparency and fairness in our games. By participating in the games, you acknowledge that the outcome of each round is determined by a combination of our server seed and the third-party Random.org seed, which can be verified publicly after each round.
+                                
+                                    </div>
+                                    <div style="font-size: 16px; padding-top: 6px">
+                                        5. <b>Bonuses and Promotions</b>
+                                        From time to time, we may offer bonuses, promotions, or special offers. These offers are subject to specific terms and conditions, which will be provided to you at the time of the promotion. You agree to comply with all requirements for bonuses or promotions, including wagering requirements.
+                                
+                                    </div>
+                                    <div style="font-size: 16px; padding-top: 6px">
+                                        6. <b>Termination of Account</b>
+                                        We reserve the right to suspend or terminate your account at any time, with or without cause, including if we believe you have violated these Terms or engaged in fraudulent activities. Upon termination, any remaining funds in your account will be forfeited.
+                                
+                                    </div>
+                                    <div style="font-size: 16px; padding-top: 6px">
+                                        7. <b>Liability</b>
+                                        We are not liable for any damages or losses incurred from using our Service, including but not limited to gambling losses, technical issues, or errors in the game outcomes. You use our Service at your own risk.
+                                
+                                    </div>
+                                    <div style="font-size: 16px; padding-top: 6px">
+                                        8. <b>Modifications</b>
+                                        We reserve the right to modify these Terms at any time. Any changes will be posted on this page with an updated effective date. It is your responsibility to review these Terms periodically for any changes.
+                                
+                                    </div>
+                                </div>
+                                <div style="padding-top: 15px; font-size: 16px">rustprofit.com is not affiliated, endorsed by, or in any way associated with the Rust game, Facepunch, Steam, Valve or any of its subsidiaries or its affiliates.
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="SignIn" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                <div class="modal-dialog modal-xl" tabindex="-1" aria-labelledby="exampleModalLabel" style="max-width: 400px">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-radius: 0">
+                            <h1 class="modal-title fs-5" id="SignInTitle" style="color: white; text-align: center; margin: 0; position: absolute; z-index: 8; font-size: 20px">Age Check</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white; z-index: 9" id="signin_close"></button>
+                        </div>
+                        <div class="modal-body container-fluid" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-top: unset; color: white">
+                            <div style="width: 100%; font-size: 18px; padding-bottom: 10px">
+                                By entering this site, you must be aged 18 years or over and agree to our <a style="color: #5471b9; cursor: pointer" onclick="TOS()">Terms of Service</a>
+                            </div>
+                            <div class="btn hover_w2" style="border: 1px solid #5471b9; background-color: rgba(84, 113, 185, 0.9); width: 200px; font-size: 22px; font-weight: bold; padding: 7px" onclick="Link2('login')">
+                                <svg style="margin-top: -2px" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="30px" height="30px" viewbox="0 0 256 256" version="1.1" preserveaspectratio="xMidYMid">
+                                    <g>
+                                        <path d="M127.778579,0 C60.4203546,0 5.24030561,52.412282 0,119.013983 L68.7236558,147.68805 C74.5451924,143.665561 81.5845466,141.322185 89.1497766,141.322185 C89.8324924,141.322185 90.5059824,141.340637 91.1702465,141.377541 L121.735621,96.668877 L121.735621,96.0415165 C121.735621,69.1388208 143.425688,47.2457835 170.088511,47.2457835 C196.751333,47.2457835 218.441401,69.1388208 218.441401,96.0415165 C218.441401,122.944212 196.751333,144.846475 170.088511,144.846475 C169.719475,144.846475 169.359666,144.83725 168.99063,144.828024 L125.398299,176.205276 C125.425977,176.786507 125.444428,177.367738 125.444428,177.939743 C125.444428,198.144443 109.160732,214.575753 89.1497766,214.575753 C71.5836817,214.575753 56.8868387,201.917832 53.5655182,185.163615 L4.40997549,164.654462 C19.6326942,218.967277 69.0834655,258.786219 127.778579,258.786219 C198.596511,258.786219 256,200.847629 256,129.393109 C256,57.9293643 198.596511,0 127.778579,0 Z M80.3519677,196.332478 L64.6033732,189.763644 C67.389592,195.63131 72.2239585,200.539484 78.6359521,203.233444 C92.4932392,209.064206 108.472481,202.430791 114.247888,188.435116 C117.043333,181.663313 117.061785,174.190342 114.294018,167.400086 C111.526251,160.609831 106.295171,155.31417 99.5879487,152.491048 C92.9176301,149.695603 85.7767911,149.797088 79.5031858,152.186594 L95.777656,158.976849 C105.999942,163.276114 110.834309,175.122157 106.571948,185.436702 C102.318812,195.751247 90.574254,200.631743 80.3519677,196.332478 Z M202.30901,96.0424391 C202.30901,78.1165345 187.85204,63.5211763 170.092201,63.5211763 C152.323137,63.5211763 137.866167,78.1165345 137.866167,96.0424391 C137.866167,113.968344 152.323137,128.554476 170.092201,128.554476 C187.85204,128.554476 202.30901,113.968344 202.30901,96.0424391 Z M145.938821,95.9870838 C145.938821,82.4988323 156.779242,71.5661525 170.138331,71.5661525 C183.506646,71.5661525 194.347066,82.4988323 194.347066,95.9870838 C194.347066,109.475335 183.506646,120.408015 170.138331,120.408015 C156.779242,120.408015 145.938821,109.475335 145.938821,95.9870838 Z" fill="#ffffff"></path>
+                                    </g>
+                                </svg>
+                                Login
+                        
+                            </div>
+                            <div style="width: 100%; font-size: 18px; padding-top: 10px">Good luck and have fun
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="ProvablyFair" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                <div class="modal-dialog modal-xl" tabindex="-1" aria-labelledby="exampleModalLabel" style="max-width: 1000px">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-radius: 0">
+                            <h1 class="modal-title fs-5" id="ProvablyFairTitle" style="color: white; text-align: center; margin: 0; position: absolute; z-index: 8">Provably Fair</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white; z-index: 9" id="provablyfair_close"></button>
+                        </div>
+                        <div class="modal-body container-fluid" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-top: unset; color: white">
+                            <div style="padding: 5%; font-size: 18px; text-align: left">
+                                <div>
+                                    <div>The provably fair system generates two random seeds to determine the game outcome:
+                                </div>
+                                    <div style="padding-left: 25px; padding-top: 15px">
+                                        1. <b>Server Seed</b>
+                                        : Generated by our server. Only a hashed version of this is displayed publicly
+                                
+                                    </div>
+                                    <div style="padding-left: 25px; padding-top: 3px">
+                                        2. <b>Random.org Seed</b>
+                                        : Generated by random.org's server
+                                
+                                    </div>
+                                    <div style="padding-top: 15px">The two seeds are combined with a "-" to form a mod , which is used to generate the round result. This ensures that neither us nor random.org has the ability to control the outcome of games
+                                </div>
+                                    <div style="padding-top: 15px">A code exmaple is below
+                                </div>
+                                    <div style="padding-top: 15px">
+                                        <div style="background-color: #3e3e3e; padding: 15px; border-radius: 1px; color: white">
+                                            <div>const ChanceJS = require("chance");
+                                        </div>
+                                            <div>const serverSeed = "";
+                                        </div>
+                                            <div>const randomSeed = "";
+                                        </div>
+                                            <div>const mod = `${serverSeed}-${randomSeed}`;
+                                        </div>
+                                            <div>const chance = new ChanceJS(mod);
+                                        </div>
+                                            <div>
+                                                const ticket = chance.floating({min: 0, max: 1, fixed: 18});
+
+                                        <div>console.log(ticket);
+                                        </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div style="padding-top: 25px">If Random.org is unavailable, up to five attempts are made to retrieve the second seed. If all attempts fail, the game will cancel.
+                                </div>
+                                </div>
+                                <div style="padding-top: 20px; text-align: center">Search Games below
+                            </div>
+                                <div style="padding-top: 5px; width: 100%; display: flex; justify-content: center">
+                                    <div style=" width: 100%;max-width: 400px; padding-top: 5px; display: flex">
+                                        <div style="">
+                                            <div class="dropdown">
+                                                <button id="fair_mode" class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: rgba(84, 113, 185, 0.9)">Jackpot
+                                          </button>
+                                                <ul class="dropdown-menu" style="background-color: rgba(33, 33, 33, 1); border: 2px solid rgba(84, 113, 185, 0.9)">
+                                                    <li style="cursor: pointer;padding: 5px; padding-left: 10px" onclick="FairJackpot()" class="hover_b">Jackpot</li>
+                                                    <li style="cursor: pointer;padding: 5px; padding-left: 10px" onclick="FairBattle()" class="hover_b">Battle</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div style="padding: 0.5%"></div>
+                                        <div style="width: 100%">
+                                            <input autocomplete="off" style="background-color:rgba(31,31,31, 0.7); border: 3px solid rgba(84, 113, 185, 0.9); color: white; border-radius: 5px; padding-left: 15px; height: 37px; width: 100%; font-size: 17px; padding-top: 2px" type="text" id="search_gameid" placeholder="ID">
+                                        </div>
+                                        <div style="padding: 0.5%"></div>
+                                        <div style="min-width: 59px">
+                                            <span onclick="ProvablyFairGame(null)" style="background-color: rgba(84, 113, 185, 0.9); font-size: 15px; font-weight: bold; border-radius: 5px" class="btn hover_w2" id="ProvablyFair_tn">
+                                                <a>Search</a>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="padding: 0.5%; display: none" id="provablyfair_attle_main">
+                                    <div style="font-size: 25px; width: 100%; text-align: center; padding: 10px 0"></div>
+                                    <div id="provablyfair_game_message" style="font-size: 20px; text-align: center; padding-bottom: 15px"></div>
+                                    <div id="provablyfair_game_cancel" style="font-size: 20px; padding-bottom: 10px"></div>
+                                    <div style="width: 100%; text-align: center; padding-top: 10px; font-size: 14px; font-weight: bold">
+                                        <div id="provablyfair_game_id"></div>
+                                        <div id="provablyfair_game_hash"></div>
+                                        <div id="provablyfair_game_serverseed" style="padding-bottom: 10px"></div>
+                                        <div id="provablyfair_game_random" style="word-wrap: break-word;"></div>
+                                        <div id="provablyfair_game_signature" style="word-wrap: break-word;"></div>
+                                        <div id="provablyfair_game_randomorg" style="padding-bottom: 10px"></div>
+                                        <div id="provablyfair_game_mod" style="padding-bottom: 10px"></div>
+                                        <div id="provablyfair_game_ticket"></div>
+                                        <div id="provablyfair_game_winner"></div>
+                                        <div id="provablyfair_game_time"></div>
+                                    </div>
+                                    <div style="font-size: 24px; text-align: center; padding-top: 50px; font-weight: bold">How to self verify
+                            </div>
+                                    <div style="padding-top: 20px">
+                                        <div>1. Verifying Server Seed
+                                </div>
+                                        <div style="font-size: 16px; text-align: left; padding-top: 4px; padding-left: 15px">1. Before a game has rolled, record the "Hash". This is the server seed hashed with SHA256.
+                                </div>
+                                        <div style="font-size: 16px; text-align: left; padding-top: 4px; padding-left: 15px">
+                                            2. Once the game has rolled, the non hashed server seed will be displayed. Verify if you hash this seed using SHA256 it equals what was recorded in step 1. (tool for hashing is <a style="color: #5471b9" href="https://emn178.github.io/online-tools/sha256.html" target="_blank">here</a>
+                                            )
+                                
+                                        </div>
+                                    </div>
+                                    <div style="padding-top: 20px">
+                                        <div>2. Verifying Random.org Seed
+                                </div>
+                                        <div style="font-size: 16px; text-align: left; padding-top: 4px; padding-left: 15px">
+                                            1. Once the game has rolled, use random.org's signature verification tool <a style="color: #5471b9" href="https://api.random.org/signatures/form" target="_blank">here</a>
+                                            to verify the 'random' variable was created by random.org.
+                                
+                                        </div>
+                                    </div>
+                                    <div style="padding-top: 20px">
+                                        <div>3. Verifying Ticket
+                                </div>
+                                        <div style="font-size: 16px; text-align: left; padding-top: 4px; padding-left: 15px">1. Combine the server seed and random.org seed together with a '-' separating them, This is the "mod". This is used to determine the ticket
+                                </div>
+                                        <div style="font-size: 16px; text-align: left; padding-top: 4px; padding-left: 15px">
+                                            2. Use this code <a style="color: #5471b9" href="https://codepen.io/Rustypot/pen/gOzbwXZ" target="_blank">here</a>
+                                            to verify the ticket.
+                                
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal fade" id="Support" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                    <div class="modal-dialog modal-xl" tabindex="-1" aria-labelledby="exampleModalLabel" style="max-width: 500px">
+                        <div class="modal-content">
+                            <div class="modal-header" style="background-color: #1d2021; border-radius: 0; border-bottom: 1px solid #5471b9">
+                                <h1 class="modal-title fs-5" id="SupportTitle" style="color: white; width: 100%; text-align: center; margin: 0; position: absolute; z-index: 8">Support</h1>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white; z-index: 9" id="support_close"></button>
+                            </div>
+                            <div class="modal-body container-fluid" style="background-color: #1d2021; color: white">
+                                <div style="padding: 0.5%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="JackpotGame" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                <div class="modal-dialog modal-xl" tabindex="-1" aria-labelledby="exampleModalLabel" style="max-width: 800px">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-radius: 0; width: 100%; position: relative">
+                            <h1 class="modal-title fs-5" id="JackpotGameTitle" style="color: white; text-align: center; margin: 0; margin-left: 30px; position: absolute; z-index: 8; font-size: 20px">Jackpot History</h1>
+                            <div style="text-align: right; position: absolute; left: 15px" id="jackpot_link">
+                                <svg onclick="GameCopy(\'jackpot\', 1)" style="height: 25px; cursor: pointer" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g id="SVGRepo_iconCarrier">
+                                        <path d="M10.0464 14C8.54044 12.4882 8.67609 9.90087 10.3494 8.22108L15.197 3.35462C16.8703 1.67483 19.4476 1.53865 20.9536 3.05046C22.4596 4.56228 22.3239 7.14956 20.6506 8.82935L18.2268 11.2626" stroke="white" stroke-width="1.5" stroke-linecap="round"></path>
+                                        <path d="M13.9536 10C15.4596 11.5118 15.3239 14.0991 13.6506 15.7789L11.2268 18.2121L8.80299 20.6454C7.12969 22.3252 4.55237 22.4613 3.0464 20.9495C1.54043 19.4377 1.67609 16.8504 3.34939 15.1706L5.77323 12.7373" stroke="white" stroke-width="1.5" stroke-linecap="round"></path>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div id="jackpot_count_main" style="position: absolute; margin-top: 5px; text-align: left; right: 44px; ">
+                                <div data-bs-custom-class="custom-tooltip" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="Live viewer count" style="font-size: 18px; color: white; display: flex; font-weight: bold">
+                                    <div style="margin-left: -5px; margin-top: -2px; color: #5471b9" id="jackpot_count">0
+                                </div>
+                                    <div style="margin-top: -4px">
+                                        <svg style="height: 30px" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                            <g id="SVGRepo_iconCarrier">
+                                                <path d="M5 21C5 17.134 8.13401 14 12 14C15.866 14 19 17.134 19 21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="#5471B9FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white; z-index: 9" id="jackpotgame_close"></button>
+                        </div>
+                        <div class="modal-body container-fluid" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-top: unset; color: white">
+                            <div style="padding: 1%; text-align: left">
+                                <div style="height: 100px" class="loader_ody" id="jackpot_loader">
+                                    <div class="loader alt"></div>
+                                </div>
+                                <div id="jackpot_error" style="font-size: 22px; text-align: center; display: none">This Jackpot game does not exist
+                            </div>
+                                <div style="width: 100%; text-align: center">
+                                    <div id="jackpot_game" style="opacity: 1; justify-content: center; justify-items: center; display: flex">
+                                        <div class="fade-in" style="padding-top: 15px; width: 100%" id="jackpot_data2">
+                                            <div style="position: relative; height:300px; width: 100%">
+                                                <div style="left: 48%; width: 100%; height: 300px; margin-top: 40px" id="jackpot_wheel_main2">
+                                                    <span id="jackpot_spinner2">
+                                                        <span class="JackpotRing_spinner7" id="jackpot_sinner_main2" style="height: 300px; width: 1px; position: absolute; margin-top: -25px; z-index: 100">
+                                                            <svg fill="gold" style="margin-top: -50px; z-index: 999; rotate: 180deg; margin-left: -14px" height="30px" width="30px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewbox="0 0 179.174 179.173" xml:space="preserve">
+                                                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                                                <g id="SVGRepo_iconCarrier">
+                                                                    <g>
+                                                                        <path d="M138.592,123.612c17.037,0,23.98-11.982,15.504-26.761l-49.188-85.768c-8.477-14.778-22.208-14.778-30.677,0L25.036,96.851 c-8.474,14.778-1.533,26.761,15.503,26.761H138.592z"></path>
+                                                                        <path d="M11.982,158.285c0,11.542,13.808,20.889,30.828,20.889h93.541c17.025,0,30.841-9.352,30.841-20.889 c0-11.548-13.815-20.894-30.841-20.894H42.81C25.784,137.385,11.982,146.737,11.982,158.285z"></path>
+                                                                    </g>
+                                                                </g>
+                                                            </svg>
+                                                        </span>
+                                                    </span>
+                                                    <svg style="height: 250px; width: 250px; margin-left: -125px; z-index: 98; position:absolute; overflow: visible" viewbox="0 0 100 100">
+                                                        <path d="M 50,50 m 0,-48.5 a 48.5,48.5 0 1 1 0,97 a 48.5,48.5 0 1 1 0,-97" stroke="" stroke-width="0" fill="rgba(31,31,31, 1)" style="stroke-dasharray: 304.844, 304.844; stroke-dashoffset: 0"></path>
+                                                    </svg>
+                                                    <svg style="height: 250px; width: 250px; margin-left: -125px; z-index: 99; position:absolute; overflow: visible" viewbox="0 0 100 100">
+                                                        <path d="M 50,50 m 0,-48.5 a 48.5,48.5 0 1 1 0,97 a 48.5,48.5 0 1 1 0,-97" stroke="black" stroke-width="1" fill="rgba(31,31,31, 1)" style="stroke-dasharray: 304.844, 304.844; stroke-dashoffset: 0"></path>
+                                                    </svg>
+                                                    <span id="jackpot_wheel2">
+                                                        <svg style="height: 250px; width: 250px; margin-left: -125px; z-index: 95; position:absolute; overflow: visible" viewbox="0 0 100 100">
+                                                            <path d="M 50,50 m 0,-48.5 a 48.5,48.5 0 1 1 0,97 a 48.5,48.5 0 1 1 0,-97" stroke="#5471b9" stroke-width="30" fill="rgba(31,31,31, 1)" style="stroke-dasharray: 304.844, 304.844; stroke-dashoffset: 0"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <div id="jackpot_wheel_images2" style="position: absolute; display: flex; justify-content: center; width: 100%; height: 30px; z-index: 99; margin-top: 55px"></div>
+                                                    <div style="display: flex; justify-content: center; width: 100%">
+                                                        <div style="height: 320px; width: 320px; margin-top: -35px; z-index: 98; position:absolute; overflow: visible; border-radius: 50%; border: 3px solid black"></div>
+                                                    </div>
+                                                    <span style="position: absolute;top: 31%;transform: translateX(-50%);left: 50%; font-size: 45px;color: white;font-weight: bold; z-index: 99" id="jackpot_timer2">120</span>
+                                                    <span style="position: absolute;top: 27%;transform: translateX(-50%);left: 50%; font-size: 18px;color: gray;font-weight: bold; z-index: 99; display: none">Jackpot</span>
+                                                </div>
+                                                <div class="top_25_105" style="width: 100%; position: absolute;  background-color: rgba(31,31,31, 0.9); outline: 4px solid rgba(84, 113, 185, 0.3); height: 100px; z-index: 3"></div>
+                                                <div class="top_25_105" style="width: 100%; position: absolute;  background-color: rgba(31,31,31, 0.9); border: 6px solid rgba(84, 113, 185, 0.9); height: 100px; z-index: 4">
+                                                    <span style="position: absolute;top: 31%;left: 5%;font-size: 25px;color: white;font-weight: bold; z-index: 8" id="jackpot_total2">$0.00</span>
+                                                    <span style="position: absolute;top: 31%;right: 5%;font-size: 25px;color: white;font-weight: bold; z-index: 8" id="jackpot_len2">0/200</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="padding_110_500"></div>
+                                        <div class="fade-in" style="padding-top: 20px; width: 100%; display: none" id="jackpot_winner2">
+                                            <div style="width: 100%">
+                                                <div class="fade-in" style="border: 3px solid rgba(84, 113, 185, 0.9); background-color:rgba(31,31,31, 0.9); color: white; font-size: 18px; font-weight: bold; padding: 7px; border-radius: 1%; width: 100%">
+                                                    <div id="jackpot_winner_message2">
+                                                        <a style="color: #5471b9">Trader</a>
+                                                        has won <a style="color: #5471b9">$10.02</a>
+                                                        with a <a style="color: #5471b9">34.32%</a>
+                                                        chance
+                                               
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="fade-in" style="padding-top: 10px; width: 100%">
+                                            <div style="; border: 6px solid rgba(84, 113, 185, 0.3)">
+                                                <div style="background-color:rgba(31,31,31, 0.9); font-size: 16px; border: 3px solid rgba(84, 113, 185, 0.9); color: white; width: 100%; text-align: center">
+                                                    <div style="font-size: 18px; padding: 5px; font-weight: bold; background-color: rgba(84, 113, 185, 0.9)">Items
+                                                </div>
+                                                    <div>
+                                                        <div id="jackpot_items2" style="min-height: 200px"></div>
+                                                        <div style="width: 100%; text-align: center; padding: 10px; padding-top: 25px; font-size: 14px; font-weight: bold">
+                                                            <div id="jackpot_id2">
+                                                                ID: <a style="color: #5471b9">...</a>
+                                                            </div>
+                                                            <div id="jackpot_hash2" style="word-wrap: break-word;">
+                                                                Hash: <a style="color: #5471b9">...</a>
+                                                            </div>
+                                                            <div id="jackpot_mod2"></div>
+                                                            <div id="jackpot_ticket2"></div>
+                                                            <div id="jackpot_time2"></div>
+                                                            <div id="jackpot_verify2" style="display: none;">
+                                                                Verify this <a style="color: #5471b9; cursor: pointer" onclick="ProvablyFairGame()">here</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="GiftCards" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                <div class="modal-dialog modal-xl" tabindex="-1" aria-labelledby="exampleModalLabel" style="max-width: 900px">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-radius: 0">
+                            <h1 class="modal-title fs-5" id="GiftCardsTitle" style="color: white; text-align: center; margin: 0; position: absolute; z-index: 8; font-size: 20px">Gift Cards</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white; z-index: 9" id="giftcards_close"></button>
+                        </div>
+                        <div class="modal-body container-fluid" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-top: unset; color: white">
+                            <div style="padding: 0 2%; text-align: left">
+                                <div style=" border-radius: 10px; ">
+                                    <div style="padding-bottom: 30px; padding-top: 20px">
+                                        <div style="text-align: center; font-size: 28px; font-weight: bold; color: white">Select a gift card
+                                    </div>
+                                        <div style="text-align: center; font-size: 18px; padding-bottom: 10px; color: #5471b9">There is currently a 30% discount on giftcards!
+                                    </div>
+                                        <div class="flex_or_block" style="justify-content: center">
+                                            <div style="padding: 10px; width: 100%; display: flex; justify-content: center">
+                                                <a href="https://www.kinguin.net/category/336683/rustprofit-com-5-gift-card" target="_blank">
+                                                    <img src="https://rustprofit.com/static/assets/giftcard_big_5_rounded.png" style="height: 125px; cursor: pointer">
+                                                </a>
+                                            </div>
+                                            <div style="padding: 10px; width: 100%; display: flex; justify-content: center">
+                                                <a href="https://www.kinguin.net/category/340559/rustprofit-com-10-gift-card" target="_blank">
+                                                    <img src="https://rustprofit.com/static/assets/giftcard_big_10_rounded.png" style="height: 125px; cursor: pointer">
+                                                </a>
+                                            </div>
+                                            <div style="padding: 10px; width: 100%; display: flex; justify-content: center">
+                                                <a href="https://www.kinguin.net/category/340562/rustprofit-com-25-gift-card" target="_blank">
+                                                    <img src="https://rustprofit.com/static/assets/giftcard_big_25_rounded.png" style="height: 125px; cursor: pointer">
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="flex_or_block" style="justify-content: center">
+                                            <div style="padding: 10px; width: 100%; display: flex; justify-content: center">
+                                                <a href="https://www.kinguin.net/category/340567/rustprofit-com-100-gift-card" target="_blank">
+                                                    <img src="https://rustprofit.com/static/assets/giftcard_big_100_rounded.png" style="height: 175px; cursor: pointer">
+                                                </a>
+                                            </div>
+                                            <div style="padding: 10px; width: 100%; display: flex; justify-content: center">
+                                                <a href="https://www.kinguin.net/category/340571/rustprofit-com-500-gift-card" target="_blank">
+                                                    <img src="https://rustprofit.com/static/assets/giftcard_big_500_rounded.png" style="height: 175px; cursor: pointer">
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: center; font-size: 14px; padding: 10px 10%">
+                                            *You will be redirected to <a style="color: #5471b9" href="https://kinguin.net/" target="_blank">kinguin.com</a>
+                                        </div>
+                                        <div style="text-align: center; font-size: 16px; padding: 0px 10%">
+                                            Gift cards can be redeemed for site balance that can be used in our <a style="color: #5471b9" href="/store">store</a>
+                                            .
+                                    
+                                        </div>
+                                    </div>
+                                    <div style="padding-bottom: 40px">
+                                        <div style="width: 100%">
+                                            <div style="text-align: center; font-size: 18px">Redeem a Gift Card
+                                        </div>
+                                            <div id="5_bonus" style="text-align: center; font-size: 15px; color: #5471b9; display: none">You have a 5% bonus! $1.00 = $1.05
+                                        </div>
+                                            <div style=" width: 100%; padding-top: 5px; display: flex; justify-content: center">
+                                                <div style="width: 100%; max-width: 250px">
+                                                    <input autocomplete="off" id="giftcard_input" style="background-color:rgba(31,31,31, 0.7); border: 3px solid rgba(84, 113, 185, 0.9); color: white; border-radius: 5px; padding-left: 15px; height: 37px; width: 100%; font-size: 17px; padding-top: 2px; text-align: center" type="text" placeholder="XXXXX-XXXXX-XXXXX">
+                                                </div>
+                                            </div>
+                                            <div style=" width: 100%; padding-top: 5px; display: flex; justify-content: center">
+                                                <div style="width: 100%; min-width: 250px; max-width: 250px; display: flex; justify-content: center">
+                                                    <a class="btn hover_g" style="background-color: #5471b9; font-weight: bold; min-width: 250px" onclick="GiftCardRedeem()">Redeem Code
+                                                </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="Affiliate" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                <div class="modal-dialog modal-xl" tabindex="-1" aria-labelledby="exampleModalLabel" style="max-width: 1500px">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-radius: 0">
+                            <h1 class="modal-title fs-5" id="AffiliateTitle" style="color: white; text-align: center; margin: 0; position: absolute; z-index: 8; font-size: 20px">Affiliates</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white; z-index: 9" id="affiliate_close"></button>
+                        </div>
+                        <div class="modal-body container-fluid" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-top: unset; color: white">
+                            <div style="padding: 2% 10%; text-align: center">
+                                <div style="padding-bottom: 40px">
+                                    <div style="display: flex; justify-content: center; width: 100%; font-size: 22px">Create your own affilaite code
+                                </div>
+                                    <div style="font-size: 16px">Users who use your code will earn a 5% deposit bonus on Gift Card purchases. You will receive 25% commission on each taxable game.
+                                </div>
+                                </div>
+                                <div class="flex_or_block" style="justify-content: center; width: 100%; padding-bottom: 30px">
+                                    <div style="width: 100%; padding: 10px">
+                                        <div style="display: block; background-color: #5471b9; padding: 5px; font-size: 18px; border-radius: 5px">
+                                            <div style="color: #dedede; font-size: 15px">Total Earnings
+                                        </div>
+                                            <div style="font-weight: bold" id="total_earnings">$0.00
+                                        </div>
+                                        </div>
+                                    </div>
+                                    <div style="width: 100%; padding: 10px">
+                                        <div style="width: 100%; display: block; background-color: #5471b9; padding: 5px; font-size: 18px; border-radius: 5px">
+                                            <div style="color: #dedede; font-size: 15px">Total Deposited
+                                        </div>
+                                            <div style="font-weight: bold" id="total_deposits">$0.00
+                                        </div>
+                                        </div>
+                                    </div>
+                                    <div style="width: 100%; padding: 10px">
+                                        <div style="display: block; background-color: #5471b9; padding: 5px; font-size: 18px; border-radius: 5px">
+                                            <div style="color: #dedede; font-size: 15px">Total Affiliates
+                                        </div>
+                                            <div style="font-weight: bold" id="total_affiliates">0
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="width: 100%; padding: 10px" class="flex_or_block">
+                                    <div class="width_30_100">
+                                        <div style="width: 100%; display: flex; justify-content: center">
+                                            <div>
+                                                <div style="font-size: 20px; text-align: center; width: 100%; padding-bottom: 10px">Create affiliate code
+                                            </div>
+                                                <div style="width: 100%; max-width: 300px; display: flex; padding-top: 3px; position: relative">
+                                                    <div style="background-color:rgba(31,31,31, 0.7); border-radius: 5px; border: 3px solid rgba(84, 113, 185, 0.9); color: white; width: 300px; display: flex ;justify-content: left">
+                                                        <input autocomplete="off" style="background-color:rgba(31,31,31, 0.7); color: white; padding-left: 15px; height: 36px; width: 210px; outline: transparent; border: none; font-size: 17px; padding-top: 2px" type="text" id="affiliate_create" placeholder="Enter code">
+                                                    </div>
+                                                    <div style="position: absolute; right: 7px; top: 9px">
+                                                        <span onclick="CreateAffiliate()" style="background-color: rgba(84, 113, 185, 0.9); font-size: 15px; font-weight: bold; border-radius: 5px; padding: 3px 20px" class="btn hover_w2" id="affiliate_create_tn">Claim
+                                                </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div style="width: 100%; display: flex; justify-content: center">
+                                            <div style="width: 100%; max-width: 300px; display: flex; padding-top: 3px; position: relative">
+                                                <div id="affiliate_url" style="height: 40px; font-size: 15px; padding-left: 55px; border-radius: 5px; padding-top: 11px; color: white; width: 300px; display: flex ;justify-content: left">rustprofit.com/r/
+                                            </div>
+                                                <div style="position: absolute; left: 0px; top: 9px">
+                                                    <span style=" font-size: 15px; font-weight: bold; border-radius: 5px; padding: 1px 20px" class="btn hover_w2">
+                                                        <a>
+                                                            <svg onclick="AffiliateCopy()" style="height: 25px; cursor: pointer" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                                                <g id="SVGRepo_iconCarrier">
+                                                                    <path d="M10.0464 14C8.54044 12.4882 8.67609 9.90087 10.3494 8.22108L15.197 3.35462C16.8703 1.67483 19.4476 1.53865 20.9536 3.05046C22.4596 4.56228 22.3239 7.14956 20.6506 8.82935L18.2268 11.2626" stroke="white" stroke-width="1.5" stroke-linecap="round"></path>
+                                                                    <path d="M13.9536 10C15.4596 11.5118 15.3239 14.0991 13.6506 15.7789L11.2268 18.2121L8.80299 20.6454C7.12969 22.3252 4.55237 22.4613 3.0464 20.9495C1.54043 19.4377 1.67609 16.8504 3.34939 15.1706L5.77323 12.7373" stroke="white" stroke-width="1.5" stroke-linecap="round"></path>
+                                                                </g>
+                                                            </svg>
+                                                        </a>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div style="padding-top: 20px">
+                                            <a id="affiliate_href" href="">
+                                                <img id="affiliate_img" src="/static/assets/use_code.png" style="width: 300px">
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="width_70_100">
+                                        <div style="width: 100%; display: flex; justify-content: center">
+                                            <div style="width: 100%">
+                                                <div style="font-size: 20px; text-align: center; width: 100%; padding-bottom: 10px">Earnings
+                                            </div>
+                                                <div style="width: 100%; display: flex; padding-top: 3px; position: relative">
+                                                    <div id="chartContainer" style="height: 370px; width: 100%;"></div>
+                                                    <script src="https://web.archive.orghttps://canvasjs.com/assets/script/jquery-1.11.1.min.js"></script>
+                                                    <script src="https://web.archive.orghttps://cdn.canvasjs.com/canvasjs.min.js"></script>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="SelfBan" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                <div class="modal-dialog modal-xl" tabindex="-1" aria-labelledby="exampleModalLabel" style="max-width: 600px">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-radius: 0">
+                            <h1 class="modal-title fs-5" id="SelfBanTitle" style="color: white; text-align: center; margin: 0; position: absolute; z-index: 8; font-size: 20px">Self Ban</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white; z-index: 9" id="selfban_close"></button>
+                        </div>
+                        <div class="modal-body container-fluid" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-top: unset; color: white">
+                            <div style="padding: 2%; text-align: center">
+                                <div style="width: 100%" class="width_padding10">
+                                    <div style="font-size: 23px; text-align: center">Restrict your playing
+                                    </div>
+                                    <div style="text-align: center; font-size: 13px; padding-left: 4px; padding-top: 4px; padding-bottom: 4px">Self-ban for an amount of time to ensure responsibility when playing. This will restrict your ability to play games and join giveaways. Contact support for a permanent ban
+                                    </div>
+                                    <div style="padding-top: 10px">
+                                        <span onclick="BanUser(60, this)" style="background-color: rgba(84, 113, 185, 0.5); font-size: 15px; font-weight: bold; border-radius: 5px" class="btn hover_w2 ban_tn">
+                                            <a>1m</a>
+                                        </span>
+                                        <span onclick="BanUser(5*60, this)" style="background-color: rgba(84, 113, 185, 0.5); font-size: 15px; font-weight: bold; border-radius: 5px" class="btn hover_w2 ban_tn">
+                                            <a>5m</a>
+                                        </span>
+                                        <span onclick="BanUser(15*60, this)" style="background-color: rgba(84, 113, 185, 0.5); font-size: 15px; font-weight: bold; border-radius: 5px" class="btn hover_w2 ban_tn">
+                                            <a>15m</a>
+                                        </span>
+                                        <span onclick="BanUser(60*60, this)" style="background-color: rgba(84, 113, 185, 0.5); font-size: 15px; font-weight: bold; border-radius: 5px" class="btn hover_w2 ban_tn">
+                                            <a>1H</a>
+                                        </span>
+                                        <span onclick="BanUser(3*60*60, this)" style="background-color: rgba(84, 113, 185, 0.5); font-size: 15px; font-weight: bold; border-radius: 5px" class="btn hover_w2 ban_tn">
+                                            <a>3H</a>
+                                        </span>
+                                    </div>
+                                    <div style="padding-top: 3px">
+                                        <span onclick="BanUser(12*60*60, this)" style="background-color: rgba(84, 113, 185, 0.5); font-size: 15px; font-weight: bold; border-radius: 5px" class="btn hover_w2 ban_tn">
+                                            <a>12H</a>
+                                        </span>
+                                        <span onclick="BanUser(24*60*60, this)" style="background-color: rgba(84, 113, 185, 0.5); font-size: 15px; font-weight: bold; border-radius: 5px" class="btn hover_w2 ban_tn">
+                                            <a>24H</a>
+                                        </span>
+                                        <span onclick="BanUser(3*24*60*60, this)" style="background-color: rgba(84, 113, 185, 0.5); font-size: 15px; font-weight: bold; border-radius: 5px" class="btn hover_w2 ban_tn">
+                                            <a>3D</a>
+                                        </span>
+                                        <span onclick="BanUser(7*24*60*60, this)" style="background-color: rgba(84, 113, 185, 0.5); font-size: 15px; font-weight: bold; border-radius: 5px" class="btn hover_w2 ban_tn">
+                                            <a>7D</a>
+                                        </span>
+                                        <span onclick="BanUser(30*24*60*60, this)" style="background-color: rgba(84, 113, 185, 0.5); font-size: 15px; font-weight: bold; border-radius: 5px" class="btn hover_w2 ban_tn">
+                                            <a>30D</a>
+                                        </span>
+                                    </div>
+                                    <div style="font-size: 14px; padding-top: 10px">
+                                        <div id="self_ban_message">
+                                            <label style="user-select: none">
+                                                <input autocomplete="off" type="checkbox" id="self_ban_check">
+                                                <a style="margin-top: -3px">I confirm this is irreversible.</a>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div style="padding-top: 10px">
+                                        <span onclick="BanUserBtn()" style="background-color: rgba(84, 113, 185, 0.9); font-size: 15px; font-weight: bold; border-radius: 5px" class="btn hover_w2">
+                                            <a>Confirm</a>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="Giveaway" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                <div class="modal-dialog modal-xl" tabindex="-1" aria-labelledby="exampleModalLabel" style="max-width: 900px">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-radius: 0">
+                            <h1 class="modal-title fs-5" id="GiveawayTitle" style="color: white; text-align: center; margin: 0; margin-left: 30px; position: absolute; z-index: 8; font-size: 20px">Giveaway</h1>
+                            <div style="text-align: right; position: absolute; left: 15px" id="giveaway_link">
+                                <svg onclick="GameCopy(\'giveaway\', 1)" style="height: 25px; cursor: pointer" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g id="SVGRepo_iconCarrier">
+                                        <path d="M10.0464 14C8.54044 12.4882 8.67609 9.90087 10.3494 8.22108L15.197 3.35462C16.8703 1.67483 19.4476 1.53865 20.9536 3.05046C22.4596 4.56228 22.3239 7.14956 20.6506 8.82935L18.2268 11.2626" stroke="white" stroke-width="1.5" stroke-linecap="round"></path>
+                                        <path d="M13.9536 10C15.4596 11.5118 15.3239 14.0991 13.6506 15.7789L11.2268 18.2121L8.80299 20.6454C7.12969 22.3252 4.55237 22.4613 3.0464 20.9495C1.54043 19.4377 1.67609 16.8504 3.34939 15.1706L5.77323 12.7373" stroke="white" stroke-width="1.5" stroke-linecap="round"></path>
+                                    </g>
+                                </svg>
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white; z-index: 9" id="giveaway_close"></button>
+                        </div>
+                        <div class="modal-body container-fluid" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-top: unset; color: white">
+                            <div style="padding: 2%; text-align: center">
+                                <div style="padding: 0.5%">
+                                    <div style="height: 75px" class="loader_ody" id="giveaway_loader">
+                                        <div class="loader alt"></div>
+                                    </div>
+                                </div>
+                                <div id="giftcards_error" style="font-size: 22px; text-align: center; display: none">This Giveaway does not exist
+                            </div>
+                                <div id="giveaways2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="Connect" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                <div class="modal-dialog modal-xl" tabindex="-1" aria-labelledby="exampleModalLabel" style="max-width: 900px">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-radius: 0">
+                            <h1 class="modal-title fs-5" id="ConnectTitle" style="color: white; text-align: center; margin: 0; position: absolute; z-index: 8; font-size: 20px">Connect</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white; z-index: 9" id="connect_close"></button>
+                        </div>
+                        <div class="modal-body container-fluid" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-top: unset; color: white">
+                            <div style="padding: 2%; text-align: center">
+                                <div style="font-size: 20px">Verify your account to get access to exclusive rewards
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="DoubleDown" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                <div class="modal-dialog modal-xl" tabindex="-1" aria-labelledby="exampleModalLabel" style="max-width: 550px">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-radius: 0">
+                            <h1 class="modal-title fs-5" id="DoubleDownTitle" style="color: white; text-align: center; margin: 0; position: absolute; z-index: 8; font-size: 20px">Double Down!</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white; z-index: 9" id="doubledown_close"></button>
+                        </div>
+                        <div class="modal-body container-fluid" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-top: unset; color: white">
+                            <div style="padding: 1%; text-align: center; width: 100%; justify-content: center; display: flex">
+                                <div>
+                                    <div style="font-size: 18px">Do you want to Double Down?
+                                </div>
+                                    <div style="font-size: 18px; margin-top: -2px; font-weight: bold" id="doubledown_total">$100.00
+                                </div>
+                                    <div>
+                                        <div style="padding-top: 20px; display: none" id="doubledown_pos">
+                                            <div class="slidecontainer" style="padding-top: 5px" id="doubledown_game_slider">
+                                                <input autocomplete="off" type="range" min="200" max="500" value="200" class="slider" id="myRange3">
+                                            </div>
+                                            <div style="justify-content: center; justify-items: center">
+                                                <div style="padding-top: 10px; width: 100%; overflow: auto; display: flex; flex-flow: wrap; justify-content: center; align-content: flex-start" id="doubledown_players">
+                                                    <div style="margin: 3px; justify-content: center; display: flex" id="doubledown_position_select1" onclick="DoubleDownPositionSelect(1)">
+                                                        <div class="hover_green" style="height: 85px; width: 85px; border-radius: 50%; border: 2px solid rgba(84, 113, 185, 0.9); cursor: pointer"></div>
+                                                    </div>
+                                                    <div style="margin: 3px; justify-content: center; display: flex" id="doubledown_position_select2" onclick="DoubleDownPositionSelect(2)">
+                                                        <div class="hover_green" style="height: 85px; width: 85px; border-radius: 50%; border: 2px solid rgba(84, 113, 185, 0.9); cursor: pointer"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div style="padding-top: 20px">
+                                        <div style="width: 100%; padding: 10px; display: flex">
+                                            <div id="doubledown_yes" class="btn hover_w2" style="border: 1px solid #5471b9; background-color: rgba(84, 113, 185, 0.9); width: 200px; font-size: 20px; font-weight: bold; padding: 7px" onclick="DoubleDownYES(this, 0)">Yes
+                                           </div>
+                                            <div style="width: 5%"></div>
+                                            <div id="doubledown_no" class="btn hover_w2" style="border: 1px solid #5471b9; background-color: dimgray; width: 200px; font-size: 20px; font-weight: bold; padding: 7px" onclick="DoubleDownNo()">No
+                                           </div>
+                                        </div>
+                                    </div>
+                                    <div style="font-size: 18px; padding-top: 10px">
+                                        Time Remaining: <a id="doubledowntime" style="text-decoration: none; color: white">30</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="BotP" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                <div class="modal-dialog modal-xl" tabindex="-1" aria-labelledby="exampleModalLabel" style="max-width: 500px">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-radius: 0">
+                            <h1 class="modal-title fs-5" id="BotTitle" style="color: white; text-align: center; margin: 0; position: absolute; z-index: 8; font-size: 20px">Bot Information</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white; z-index: 9" id="bot_close"></button>
+                        </div>
+                        <div class="modal-body container-fluid" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-top: unset; color: white">
+                            <div style="padding: 2%; text-align: center">
+                                <div style="font-size: 20px">
+                                    <div style="padding-bottom: 20px">Call the Bot!
+                                </div>
+                                    <div>
+                                        <div style="padding: 0% 2%; width: 100%; opacity: 1;">
+                                            <div style="padding: 7px; justify-content: space-evenly; align-content: space-evenly;  display: flex;flex-wrap: wrap; ">
+                                                <div>
+                                                    <svg style="height: 106px; margin-top: -3px; margin-left: -3px; position: absolute" viewbox="0 0 100 100">
+                                                        <path d="M 50,50 m 0,-48.5 a 48.5,48.5 0 1 1 0,97 a 48.5,48.5 0 1 1 0,-97" stroke="rgba(34,139,34, 1)" stroke-width="3" fill="rgba(0, 0, 0, 0)" style="stroke-dasharray: 304.844, 304.844; stroke-dashoffset: 0;"></path>
+                                                    </svg>
+                                                    <img id="bot_img" src="/static/assets/bot.png" style="width: 100px; border-radius: 50%; ">
+                                                </div>
+                                            </div>
+                                            <div style="font-size: 18px; padding: 3px; font-weight: bold">
+                                                <a style="text-decoration: none ;cursor: pointer; background: linear-gradient(to right, salmon, turquoise); color: transparent; background-clip: text; display: inline-block;" id="bot_name">bot</a>
+                                            </div>
+                                            <div style="; display: flex; justify-content: center; width: 100%">
+                                                <div style="font-size: 16px; max-width: 200px; width: 100%; padding: 5px">
+                                                    <div class="btn hover_w2" style="height: 38px; background-color: rgba(113,250,140, 0.5); width: 100%; font-size: 15px; font-weight: bold">
+                                                        <div style="margin-top: 1px">Call Bot</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div style="padding-bottom: 20px">Call the bot using the 'Call Bot' button, the button can be found on battle view pop-ups. It may be used to fill empty slots in your battles.
+                                </div>
+                                    <div style="font-size: 18px">The bot falls under the same provably fair system used across the website and has no special advantage or edge over other users. The bot acts as a regular player. You are not forced to use this feature.
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="Verify" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+                <div class="modal-dialog modal-xl" tabindex="-1" aria-labelledby="exampleModalLabel" style="max-width: 500px">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-radius: 0">
+                            <h1 class="modal-title fs-5" id="VerifyTitle" style="color: white; text-align: center; margin: 0; position: absolute; z-index: 8; font-size: 20px">Verify</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="background-color: #5471b9; color: white; z-index: 9" id="verify_close"></button>
+                        </div>
+                        <div class="modal-body container-fluid" style="background-color: rgb(45 47 64 / 1); border: 2px solid rgb(64 67 92 / 1); border-top: unset; color: white">
+                            <div style="padding: 2%; text-align: center">
+                                <div style="font-size: 20px; padding-bottom: 10px">Verify your account
+                            </div>
+                                <div style="font-size: 15px; padding-bottom: 35px">Verifying your account allows you to enter Flash Giveaways and get access to exclusive Discord Rewards
+                            </div>
+                                <div style="; padding-bottom: 25px">
+                                    <div style="font-size: 16px; padding-bottom: 5px">
+                                        <div style="margin-top: -5px">
+                                            <a style="cursor: pointer" href="https://discord.gg/srJZPaVMSD" target="_blank">
+                                                <svg style="height: 30px; margin-top: 4px" viewbox="0 -28.5 256 256" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveaspectratio="xMidYMid" fill="#000000">
+                                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                                    <g id="SVGRepo_iconCarrier">
+                                                        <g>
+                                                            <path d="M216.856339,16.5966031 C200.285002,8.84328665 182.566144,3.2084988 164.041564,0 C161.766523,4.11318106 159.108624,9.64549908 157.276099,14.0464379 C137.583995,11.0849896 118.072967,11.0849896 98.7430163,14.0464379 C96.9108417,9.64549908 94.1925838,4.11318106 91.8971895,0 C73.3526068,3.2084988 55.6133949,8.86399117 39.0420583,16.6376612 C5.61752293,67.146514 -3.4433191,116.400813 1.08711069,164.955721 C23.2560196,181.510915 44.7403634,191.567697 65.8621325,198.148576 C71.0772151,190.971126 75.7283628,183.341335 79.7352139,175.300261 C72.104019,172.400575 64.7949724,168.822202 57.8887866,164.667963 C59.7209612,163.310589 61.5131304,161.891452 63.2445898,160.431257 C105.36741,180.133187 151.134928,180.133187 192.754523,160.431257 C194.506336,161.891452 196.298154,163.310589 198.110326,164.667963 C191.183787,168.842556 183.854737,172.420929 176.223542,175.320965 C180.230393,183.341335 184.861538,190.991831 190.096624,198.16893 C211.238746,191.588051 232.743023,181.531619 254.911949,164.955721 C260.227747,108.668201 245.831087,59.8662432 216.856339,16.5966031 Z M85.4738752,135.09489 C72.8290281,135.09489 62.4592217,123.290155 62.4592217,108.914901 C62.4592217,94.5396472 72.607595,82.7145587 85.4738752,82.7145587 C98.3405064,82.7145587 108.709962,94.5189427 108.488529,108.914901 C108.508531,123.290155 98.3405064,135.09489 85.4738752,135.09489 Z M170.525237,135.09489 C157.88039,135.09489 147.510584,123.290155 147.510584,108.914901 C147.510584,94.5396472 157.658606,82.7145587 170.525237,82.7145587 C183.391518,82.7145587 193.761324,94.5189427 193.539891,108.914901 C193.539891,123.290155 183.391518,135.09489 170.525237,135.09489 Z" fill="rgba(84, 113, 185, 0.9)" fill-rule="nonzero"></path>
+                                                        </g>
+                                                    </g>
+                                                </svg>
+                                            </a>
+                                        </div>
+                                        <div>
+                                            Join our Discord server <a style="color: #5471b9" href="https://discord.com/invite/srJZPaVMSD" target="_blank">here</a>
+                                        </div>
+                                    </div>
+                                    <div class="btn hover_w2" style="background-color: #5471b9; padding: 5px; width: 50%" onclick="DiscordConnection()" id="verify_r_btn">Verify
+                                </div>
+                                </div>
+                                <div style="; padding-bottom: 25px">
+                                    <div style="font-size: 16px; padding-bottom: 5px">
+                                        <div>
+                                            <a href="https://steamcommunity.com/my/edit/settings" target="_blank">
+                                                <img src="/static/assets/rust_logo.jpg" style="height: 30px">
+                                            </a>
+                                        </div>
+                                        <div>
+                                            You must own the game Rust on steam. Make your game settings public <a style="color: #5471b9" href="https://steamcommunity.com/my/edit/settings" target="_blank">here</a>
+                                        </div>
+                                    </div>
+                                    <div class="btn hover_w2" style="background-color: #5471b9; padding: 5px; width: 50%" onclick="SteamConnection()" id="verify_r_btn2">Verify
+                                </div>
+                                </div>
+                                <div class="btn hover_w2" style="background-color: rgb(113 250 140 / 50%); padding: 5px; width: 100%; font-weight: bold" onclick="FullyVerified()" id="verify_r_btn3">Claim $1.00
+                            </div>
+                                <div style="color: rgb(113 250 140 / 50%); font-size: 15px; display: none" id="fully_verified">You are fully verified!
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="display: flex; padding-top: 25px">
+            <div style="min-width: 3%; width: 3%" class="big_nav"></div>
+            <div style="width: 100%" class="flex_or_block padding_0_5">
+                <div id="jackpot_side" class="width_30_100 padding_40_0">
+                    <div style="min-width: 340px; width: 100%">
+                        <div class="fade-in">
+                            <div style="outline: 4px solid rgba(84, 113, 185, 0.3)">
+                                <div style="background-color:rgba(31,31,31, 0.9); font-size: 16px; border: 3px solid rgba(84, 113, 185, 0.9); color: white; min-height: 400px; width: 100%; text-align: center">
+                                    <div style="font-size: 18px; padding: 5px; font-weight: bold; background-color: rgba(84, 113, 185, 0.9)">Recent Jackpots
+                        </div>
+                                    <div id="recent_jackpots" style="max-height: 375px; overflow-y: hidden; position: relative"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fade-in" style="padding-top: 30px">
+                            <div style="outline: 4px solid rgba(84, 113, 185, 0.3)">
+                                <div style="background-color:rgba(31,31,31, 0.9); font-size: 16px; border: 3px solid rgba(84, 113, 185, 0.9); min-height: 190px; color: white;  width: 100%; text-align: center">
+                                    <div style="font-size: 18px; padding: 5px; font-weight: bold; background-color: rgba(84, 113, 185, 0.9)">Largest Jackpot 24H
+                            </div>
+                                    <div id="largest_jackpot"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fade-in" style="padding-top: 30px; padding-bottom: 75px">
+                            <div style="outline: 4px solid rgba(84, 113, 185, 0.3)">
+                                <div style="background-color:rgba(31,31,31, 0.9); font-size: 16px; border: 3px solid rgba(84, 113, 185, 0.9); min-height: 190px; color: white;  width: 100%; text-align: center">
+                                    <div style="font-size: 18px; padding: 5px; font-weight: bold; background-color: rgba(84, 113, 185, 0.9)">Luckiest Jackpot 24H
+                            </div>
+                                    <div id="luckiest_jackpot"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="width: 100%" class="fade-in">
+                    <div id="jackpot" style="opacity: 1">
+                        <div class="padding_40_0">
+                        </div>
+                        <div style="width: 100%; text-align: center">
+                            <div id="jackpot_game" style="opacity: 1; justify-content: center; justify-items: center; display: flex">
+                                <div class="fade-in" style="padding-top: 15px; width: 100%" id="jackpot_data">
+                                    <div style="position: relative; height:280px; width: 100%">
+                                        <div style="left: 48%; width: 100%; height: 300px; margin-top: 40px" id="jackpot_wheel_main">
+                                            <span id="jackpot_spinner">
+                                                <span class="JackpotRing_spinner7" id="jackpot_sinner_main" style="height: 300px; width: 1px; position: absolute; margin-top: -25px; z-index: 100">
+                                                    <svg fill="gold" style="margin-top: -50px; z-index: 999; rotate: 180deg; margin-left: -14px" height="30px" width="30px" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 179.174 179.173" xml:space="preserve">
+                                                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                                        <g id="SVGRepo_iconCarrier">
+                                                            <g>
+                                                                <path d="M138.592,123.612c17.037,0,23.98-11.982,15.504-26.761l-49.188-85.768c-8.477-14.778-22.208-14.778-30.677,0L25.036,96.851 c-8.474,14.778-1.533,26.761,15.503,26.761H138.592z"></path>
+                                                                <path d="M11.982,158.285c0,11.542,13.808,20.889,30.828,20.889h93.541c17.025,0,30.841-9.352,30.841-20.889 c0-11.548-13.815-20.894-30.841-20.894H42.81C25.784,137.385,11.982,146.737,11.982,158.285z"></path>
+                                                            </g>
+                                                        </g>
+                                                    </svg>
+                                                </span>
+                                            </span>
+                                            <svg style="height: 250px; width: 250px; margin-left: -125px; z-index: 98; position:absolute; overflow: visible" viewBox="0 0 100 100">
+                                                <path d="M 50,50 m 0,-48.5 a 48.5,48.5 0 1 1 0,97 a 48.5,48.5 0 1 1 0,-97" stroke="" stroke-width="0" fill="rgba(31,31,31, 1)" style="stroke-dasharray: 304.844, 304.844; stroke-dashoffset: 0"></path>
+                                            </svg>
+                                            <svg style="height: 250px; width: 250px; margin-left: -125px; z-index: 99; position:absolute; overflow: visible" viewBox="0 0 100 100">
+                                                <path d="M 50,50 m 0,-48.5 a 48.5,48.5 0 1 1 0,97 a 48.5,48.5 0 1 1 0,-97" stroke="black" stroke-width="1" fill="rgba(31,31,31, 1)" style="stroke-dasharray: 304.844, 304.844; stroke-dashoffset: 0"></path>
+                                            </svg>
+                                            <span id="jackpot_wheel">
+                                                <svg style="height: 250px; width: 250px; margin-left: -125px; z-index: 95; position:absolute; overflow: visible" viewBox="0 0 100 100">
+                                                    <path d="M 50,50 m 0,-48.5 a 48.5,48.5 0 1 1 0,97 a 48.5,48.5 0 1 1 0,-97" stroke="#5471b9" stroke-width="30" fill="rgba(31,31,31, 1)" style="stroke-dasharray: 304.844, 304.844; stroke-dashoffset: 0"></path>
+                                                </svg>
+                                            </span>
+                                            <div id="jackpot_wheel_images" style="position: absolute; display: flex; justify-content: center; width: 100%; height: 30px; z-index: 99; margin-top: 55px"></div>
+                                            <div style="display: flex; justify-content: center; width: 100%">
+                                                <div style="height: 320px; width: 320px; margin-top: -35px; z-index: 98; position:absolute; overflow: visible; border-radius: 50%; border: 3px solid black"></div>
+                                            </div>
+                                            <span style="position: absolute;top: 31%;transform: translateX(-50%);left: 50%; font-size: 45px;color: white;font-weight: bold; z-index: 99" id="jackpot_timer">120</span>
+                                            <span style="position: absolute;top: 27%;transform: translateX(-50%);left: 50%; font-size: 18px;color: gray;font-weight: bold; z-index: 99; display: none">Jackpot</span>
+                                        </div>
+                                        <div class="top_25_105" style="width: 100%; position: absolute;  background-color: rgba(31,31,31, 0.9); outline: 4px solid rgba(84, 113, 185, 0.3); height: 100px; z-index: 3"></div>
+                                        <div class="top_25_105" style="width: 100%; position: absolute;  background-color: rgba(31,31,31, 0.9); border: 6px solid rgba(84, 113, 185, 0.9); height: 100px; z-index: 4">
+                                            <span style="position: absolute;top: 31%;left: 5%;font-size: 25px;color: white;font-weight: bold; z-index: 8" id="jackpot_total">$0.00</span>
+                                            <span style="position: absolute;top: 31%;right: 5%;font-size: 25px;color: white;font-weight: bold; z-index: 8" id="jackpot_len">0/200</span>
+                                        </div>
+                                    </div>
+                                    <div class="fade-in" style="padding-top: 20px; width: 100%; display: none" id="jackpot_winner">
+                                        <div style="width: 100%">
+                                            <div class="fade-in" style="border: 3px solid rgba(84, 113, 185, 0.9); background-color:rgba(31,31,31, 0.9); color: white; font-size: 18px; font-weight: bold; padding: 7px; border-radius: 1%; width: 100%">
+                                                <div id="jackpot_winner_message">
+                                                    <a style="color: #5471b9">Trader</a> has won <a style="color: #5471b9">$10.02</a> with a <a style="color: #5471b9">34.32%</a> chance
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Jackpot Deposit Button -->
+                                    <div style="color: white; width: 100%; text-align: center; padding-bottom: 20px; padding-top: 30px">
+                                        <div class="btn hover_w2 btn_white" style="background-color: rgba(84, 113, 185, 0.9); width: 200px; font-size: 20px; font-weight: bold; padding: 7px" onclick="Inventory('jackpot')">Join Jackpot</div>
+                                    </div>
+
+                                    <div class="fade-in" style="padding-top: 10px; width: 100%">
+                                        <div style="border: 6px solid rgba(84, 113, 185, 0.3)">
+                                            <div style="background-color:rgba(31,31,31, 0.9); font-size: 16px; border: 3px solid rgba(84, 113, 185, 0.9); color: white; width: 100%; text-align: center">
+                                                <div style="font-size: 18px; padding: 5px; font-weight: bold; background-color: rgba(84, 113, 185, 0.9)">Items</div>
+                                                <div>
+                                                    <div id="jackpot_items" style="min-height: 200px"></div>
+                                                    <div style="width: 100%; text-align: center; padding: 10px; padding-top: 25px; font-size: 14px; font-weight: bold">
+                                                        <div id="jackpot_id">ID: <a style="color: #5471b9">...</a></div>
+                                                        <div id="jackpot_hash" style="word-wrap: break-word;">Hash: <a style="color: #5471b9">...</a></div>
+                                                        <div id="jackpot_mod"></div>
+                                                        <div id="jackpot_ticket"></div>
+                                                        <div id="jackpot_time"></div>
+                                                        <div id="jackpot_verify" style="display: none;">Verify this <a style="color: #5471b9; cursor: pointer" onclick="ProvablyFairGame()">here</a></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="left_panel" class="width_30_100 padding_40_0">
+                    <div class="fade-in" style="min-width: 340px">
+                        <div>
+                            <div id="giveaways"></div>
+                        </div>
+                        <div style="outline: 4px solid rgba(84, 113, 185, 0.3)">
+                            <div>
+                                <div style="background-color:rgba(31,31,31, 0.9); font-size: 16px; border: 3px solid rgba(84, 113, 185, 0.9); color: white; height: 450px; width: 100%; text-align: center">
+                                    <div style="font-size: 20px; padding: 5px; background-color: rgba(84, 113, 185, 0.9); position: relative">
+                                        <svg onclick="MainChange()" style="position: absolute; display: none; left: 5px; cursor: pointer; height: 27px; width: 27px; margin-top: 1px" viewbox="-1 0 8 8" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000">
+                                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                            <g id="SVGRepo_iconCarrier">
+                                                <title>pause [#1010]</title>
+                                                <desc>Created with Sketch.</desc>
+                                                <defs></defs>
+                                                <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                    <g id="Dribbble-Light-Preview" transform="translate(-67.000000, -3765.000000)" fill="#ffffff">
+                                                        <g id="icons" transform="translate(56.000000, 160.000000)">
+                                                            <path d="M11,3613 L13,3613 L13,3605 L11,3605 L11,3613 Z M15,3613 L17,3613 L17,3605 L15,3605 L15,3613 Z" id="pause-[#1010]"></path>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </svg>
+                                        <svg style="height: 30px; width: 30px; margin-bottom: 4px" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#ffffff">
+                                            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                            <g id="SVGRepo_iconCarrier">
+                                                <path d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                                <path d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                            </g>
+                                        </svg>
+                                        <a id="users_online" style="color: white; text-decoration: none">0</a>
+                                        <span style="position: absolute; right: 5px; cursor: pointer" id="sound">
+                                            <svg style="; margin-bottom: 3px" class="hover_gray_fill" onclick="SoundChange()" height="27px" width="27px" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                                <g id="SVGRepo_iconCarrier">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M10.4 1.8C11.5532 0.262376 14 1.07799 14 3.00001V21.1214C14 23.0539 11.5313 23.8627 10.3878 22.3049L6.49356 17H4C2.34315 17 1 15.6569 1 14V10C1 8.34315 2.34315 7 4 7H6.5L10.4 1.8ZM12 3L8.1 8.2C7.72229 8.70361 7.12951 9 6.5 9H4C3.44772 9 3 9.44772 3 10V14C3 14.5523 3.44772 15 4 15H6.49356C7.13031 15 7.72901 15.3032 8.10581 15.8165L12 21.1214V3Z" fill="#ffffff"></path>
+                                                    <path d="M16.2137 4.17445C16.1094 3.56451 16.5773 3 17.1961 3C17.6635 3 18.0648 3.328 18.1464 3.78824C18.4242 5.35347 19 8.96465 19 12C19 15.0353 18.4242 18.6465 18.1464 20.2118C18.0648 20.672 17.6635 21 17.1961 21C16.5773 21 16.1094 20.4355 16.2137 19.8256C16.5074 18.1073 17 14.8074 17 12C17 9.19264 16.5074 5.8927 16.2137 4.17445Z" fill="#ffffff"></path>
+                                                    <path d="M21.41 5C20.7346 5 20.2402 5.69397 20.3966 6.35098C20.6758 7.52413 21 9.4379 21 12C21 14.5621 20.6758 16.4759 20.3966 17.649C20.2402 18.306 20.7346 19 21.41 19C21.7716 19 22.0974 18.7944 22.2101 18.4509C22.5034 17.5569 23 15.5233 23 12C23 8.47672 22.5034 6.44306 22.2101 5.54913C22.0974 5.20556 21.7716 5 21.41 5Z" fill="#ffffff"></path>
+                                                </g>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                    <div style="">
+                                        <div style="padding: 3px">
+                                            <div style="height: 348px; overflow-y: scroll; overflow-x: hidden" id="chat"></div>
+                                            <div style="padding: 5px 10px">
+                                                <div style=" width: 100%; margin-top: 1px; display: flex">
+                                                    <div style="width: 100%">
+                                                        <input style="background-color:rgba(31,31,31, 0.7); font-size: 15px; border: 3px solid rgba(84, 113, 185, 0.9); color: white; border-radius: 5px; padding-left: 15px; height: 37px; width: 100%;" autocomplete="off" type="text" id="chat_ox" placeholder="Type here">
+                                                    </div>
+                                                    <div style="min-width: 50px; display: none">
+                                                        <span onclick="SendChatMessage()" style="background-color: rgba(84, 113, 185, 0.9); font-size: 15px; font-weight: bold; border-radius: 5px; padding: 4px 6px" class="btn hover_w2" id="chat_send">
+                                                            <a>
+                                                                <svg style="height: 26px" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                                                    <g id="SVGRepo_iconCarrier">
+                                                                        <path d="M20 12L4 4L6 12M20 12L4 20L6 12M20 12H6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                                                    </g>
+                                                                </svg>
+                                                            </a>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fade-in" style="padding-top: 20px"></div>
+                        <div style="outline: 4px solid rgba(84, 113, 185, 0.3)">
+                            <div style="background-color:rgba(31,31,31, 0.7); font-size: 16px; border: 3px solid rgba(84, 113, 185, 0.9); color: white; width: 100%; text-align: center">
+                                <div style="font-size: 18px; padding: 5px; font-weight: bold; background-color: rgba(84, 113, 185, 0.9)">Support
+                        </div>
+                                <div style="">
+                                    <div style="padding: 3px">
+                                        <div style="padding: 5px 10px" onclick="$crisp.push(['do', 'chat:show']);$crisp.push(['do', 'chat:open']);">
+                                            <div>Get help and support here
+                                    </div>
+                                            <div style=" width: 100%; padding-top: 5px; display: flex; justify-content: center; justify-items: center">
+                                                <div style="padding: 5px">
+                                                    <a style="display: none" href="https://discord.gg/2Q6qqfEke3" target="_blank">
+                                                        <img style="height: 75px" src="https://pngimg.com/d/discord_PNG6.png">
+                                                    </a>
+                                                    <svg style="cursor: pointer" height="65px" width="65px" version="1.1" id="_x32_" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewbox="0 0 512 512" xml:space="preserve" fill="#000000">
+                                                        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                                        <g id="SVGRepo_iconCarrier">
+                                                            <style type="text/css">
+                                                                .st0 {
+                                                                    fill: #ffffff;
+                                                                }
+                                                            </style>
+                                                            <g>
+                                                                <path class="st0" d="M341.374,265.845l168.152,146.591c1.599-5.25,2.474-10.818,2.474-16.583V117.087L341.374,265.845z"></path>
+                                                                <path class="st0" d="M256,283.102c7.208-0.015,14.31-2.492,20.11-7.538L499.591,80.739c-10.424-13.076-26.458-21.478-44.481-21.478 H56.89c-18.023,0-34.057,8.401-44.481,21.478L235.89,275.564C241.682,280.61,248.792,283.087,256,283.102z"></path>
+                                                                <path class="st0" d="M0,117.087v278.766c0,5.765,0.875,11.333,2.473,16.583l168.152-146.599L0,117.087z"></path>
+                                                                <path class="st0" d="M299.474,302.367c-12.432,10.841-28,16.303-43.474,16.288c-15.474,0.015-31.05-5.454-43.474-16.288 l-14.845-12.939L23.151,441.579c9.447,6.978,21.092,11.159,33.739,11.159h398.22c12.647,0,24.291-4.181,33.738-11.159 l-174.53-152.151L299.474,302.367z"></path>
+                                                            </g>
+                                                        </g>
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="coin" style="padding-top: 10px; margin-top: 10px">
+                            <div class="side-a">
+                                <img src="/static/assets/chip_bot.png" style="height: 125px">
+                            </div>
+                            <div class="side-b">
+                                <img src="/static/assets/chip_bot2.png" style="height: 125px">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="min-width: 3%; width: 3%" class="big_nav"></div>
+        </div>
+
+        
+        <div style="width: 100%; padding: 100px; font-size: 16px; color: white; font-weight: bold; text-align: center; background-color:rgba(33, 33, 33,0.1)">
+            <div class="_1000px_nav2">
+                <div style="width: 100%; display: flex; justify-content: center; align-items: center">
+                    <div style="padding-right: 10px">
+                        <a style="cursor: pointer" href="https://discord.gg/srJZPaVMSD" target="_blank">
+                            <svg style="height: 30px; margin-top: 4px" viewbox="0 -28.5 256 256" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveaspectratio="xMidYMid" fill="#000000">
+                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                <g id="SVGRepo_iconCarrier">
+                                    <g>
+                                        <path d="M216.856339,16.5966031 C200.285002,8.84328665 182.566144,3.2084988 164.041564,0 C161.766523,4.11318106 159.108624,9.64549908 157.276099,14.0464379 C137.583995,11.0849896 118.072967,11.0849896 98.7430163,14.0464379 C96.9108417,9.64549908 94.1925838,4.11318106 91.8971895,0 C73.3526068,3.2084988 55.6133949,8.86399117 39.0420583,16.6376612 C5.61752293,67.146514 -3.4433191,116.400813 1.08711069,164.955721 C23.2560196,181.510915 44.7403634,191.567697 65.8621325,198.148576 C71.0772151,190.971126 75.7283628,183.341335 79.7352139,175.300261 C72.104019,172.400575 64.7949724,168.822202 57.8887866,164.667963 C59.7209612,163.310589 61.5131304,161.891452 63.2445898,160.431257 C105.36741,180.133187 151.134928,180.133187 192.754523,160.431257 C194.506336,161.891452 196.298154,163.310589 198.110326,164.667963 C191.183787,168.842556 183.854737,172.420929 176.223542,175.320965 C180.230393,183.341335 184.861538,190.991831 190.096624,198.16893 C211.238746,191.588051 232.743023,181.531619 254.911949,164.955721 C260.227747,108.668201 245.831087,59.8662432 216.856339,16.5966031 Z M85.4738752,135.09489 C72.8290281,135.09489 62.4592217,123.290155 62.4592217,108.914901 C62.4592217,94.5396472 72.607595,82.7145587 85.4738752,82.7145587 C98.3405064,82.7145587 108.709962,94.5189427 108.488529,108.914901 C108.508531,123.290155 98.3405064,135.09489 85.4738752,135.09489 Z M170.525237,135.09489 C157.88039,135.09489 147.510584,123.290155 147.510584,108.914901 C147.510584,94.5396472 157.658606,82.7145587 170.525237,82.7145587 C183.391518,82.7145587 193.761324,94.5189427 193.539891,108.914901 C193.539891,123.290155 183.391518,135.09489 170.525237,135.09489 Z" fill="rgba(84, 113, 185, 0.9)" fill-rule="nonzero"></path>
+                                    </g>
+                                </g>
+                            </svg>
+                        </a>
+                    </div>
+                    <div>
+                        <a style="cursor: pointer" href="https://x.com/rustprofitcom" target="_blank">
+                            <svg style="height: 27px; margin-top: 4px" xmlns="http://www.w3.org/2000/svg" fill="rgba(84, 113, 185, 0.9)" viewbox="0 0 16 16">
+                                <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <div id="liveToast" class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true" style="background-color: #5471b9; color: white">
+                <div class="toast-body" data-bs-dismiss="toast" aria-label="Close" style="cursor: pointer" id="toast_message">You've entered into the Flash Giveaway
+            </div>
+            </div>
+        </div>
+        <div>Not affiliated with the game Rust.</div>
+        <script>
+            // Server-side data injection
+            window.serverData = {
+                isAuthenticated: <%= JSON.stringify(isAuthenticated) %>,
+                userData: <%= JSON.stringify(userData) %>
+            };
+            
+            // Initialize jackpot page
+            document.addEventListener('DOMContentLoaded', function() {
+                current_location = 'jackpot';
+                populateUserData();
+                updateJackpotWheel();
+                User(); // This can be removed if all data is from server
+                ViewJackpot();
+                StatsI();
+                Giveaway();
+            });
+            
+            function populateUserData(userData) {
+                if (!window.serverData.isAuthenticated) return;
+                userData = window.serverData.userData;
+                window.steamid = userData.steamid;
+                
+                let userNameElements = document.getElementsByClassName('user_name');
+                for (let i = 0; i < userNameElements.length; i++) {
+                    userNameElements[i].innerText = userData.username;
+                }
+                
+                const avatarElements = document.getElementsByClassName('user_image');
+                for (let i = 0; i < avatarElements.length; i++) {
+                    avatarElements[i].src = userData.avatarUrl;
+                }
+                
+                
+                const balanceElements = document.getElementsByClassName('balance');
+                for (let i = 0; i < balanceElements.length; i++) {
+                    balanceElements[i].innerText = '$' + (userData.balance / 100).toFixed(2);
+                }
+            }
+            
+            let jackpotPlayers = [];
+            let jackpotTotal = 0;
+            let gameState = 'waiting'; // waiting, countdown, rolling, finished
+            let countdownTimer = null;
+            
+            function addPlayerToJackpot(player) {
+                jackpotPlayers.push(player);
+                jackpotTotal += player.value;
+                updateJackpotDisplay();
+                
+                // Start countdown if we have 2+ players
+                if (jackpotPlayers.length >= 2 && gameState === 'waiting') {
+                    startCountdown();
+                }
+            }
+            
+            function updateJackpotDisplay() {
+                updateJackpotWheel();
+                updatePlayersList();
+                updateJackpotTotal();
+            }
+            
+            function updateJackpotTotal() {
+                const totalElement = document.getElementById('jackpot_total');
+                if (totalElement) {
+                    totalElement.textContent = '$' + (jackpotTotal / 100).toFixed(2);
+                }
+            }
+            
+            function updatePlayersList() {
+                const playersContainer = document.getElementById('jackpot_players');
+                const playerCountElement = document.getElementById('player_count');
+                
+                if (!playersContainer) return;
+                
+                playerCountElement.textContent = jackpotPlayers.length;
+                
+                if (jackpotPlayers.length === 0) {
+                    playersContainer.innerHTML = '<div style="color: rgba(255,255,255,0.6); font-size: 18px;">No players yet...</div>';
+                    return;
+                }
+                
+                let playersHtml = '';
+                jackpotPlayers.forEach((player, index) => {
+                    const percentage = ((player.value / jackpotTotal) * 100).toFixed(1);
+                    const color = `hsl(${index * 137.5 % 360}, 70%, 50%)`;
+                    
+                    playersHtml += `
+                        <div style="background: rgba(45, 47, 64, 0.9); border: 2px solid ${color}; border-radius: 8px; padding: 15px; min-width: 200px; text-align: center;">
+                            <img src="https://avatars.steamstatic.com/${player.avatar}_full.jpg" style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid ${color}; margin-bottom: 10px;">
+                            <div style="color: white; font-weight: bold; font-size: 16px; margin-bottom: 5px;">${player.username}</div>
+                            <div style="color: ${color}; font-weight: bold; font-size: 14px;">$${(player.value / 100).toFixed(2)}</div>
+                            <div style="color: rgba(255,255,255,0.7); font-size: 12px;">${percentage}% chance</div>
+                        </div>
+                    `;
+                });
+                
+                playersContainer.innerHTML = playersHtml;
+            }
+            
+            function updateJackpotWheel() {
+                const wheelElement = document.getElementById('jackpot_wheel');
+                if (!wheelElement) return;
+                
+                if (jackpotPlayers.length === 0) {
+                    wheelElement.innerHTML = `
+                        <svg style="height: 250px; width: 250px; margin-left: -125px; z-index: 95; position:absolute; overflow: visible" viewBox="0 0 100 100">
+                            <path d="M 50,50 m 0,-48.5 a 48.5,48.5 0 1 1 0,97 a 48.5,48.5 0 1 1 0,-97" stroke="#5471b9" stroke-width="30" fill="rgba(31,31,31, 1)" style="stroke-dasharray: 304.844, 304.844; stroke-dashoffset: 0"></path>
+                        </svg>
+                    `;
+                    const wheelImagesElement = document.getElementById('jackpot_wheel_images');
+                    if (wheelImagesElement) wheelImagesElement.innerHTML = '';
+                    return;
+                }
+                
+                let wheelHtml = '';
+                let currentOffset = 0;
+                const circumference = 304.844;
+                
+                jackpotPlayers.forEach((player, index) => {
+                    const percentage = player.value / jackpotTotal;
+                    const dashLength = circumference * percentage;
+                    
+                    const colors = ['#ff6b35', '#4CAF50', '#2196F3', '#9C27B0', '#FF9800', '#F44336', '#00BCD4', '#8BC34A'];
+                    const color = colors[index % colors.length];
+                    
+                    wheelHtml += `
+                        <svg style="height: 250px; width: 250px; margin-left: -125px; z-index: ${95 - index}; position:absolute; overflow: visible" viewBox="0 0 100 100">
+                            <path d="M 50,50 m 0,-48.5 a 48.5,48.5 0 1 1 0,97 a 48.5,48.5 0 1 1 0,-97" 
+                                  stroke="${color}" 
+                                  stroke-width="30" 
+                                  fill="rgba(31,31,31, 1)" 
+                                  style="stroke-dasharray: ${dashLength}, ${circumference}; stroke-dashoffset: ${-currentOffset}; transform: rotate(-90deg); transform-origin: 50% 50%;"></path>
+                        </svg>
+                    `;
+                    
+                    currentOffset += dashLength;
+                });
+                
+                wheelElement.innerHTML = wheelHtml;
+                
+                const wheelImagesElement = document.getElementById('jackpot_wheel_images');
+                if (wheelImagesElement) {
+                    wheelImagesElement.innerHTML = '';
+                }
+            }
+            
+            function startCountdown() {
+                gameState = 'countdown';
+                let timeLeft = 10;
+                
+                const statusElement = document.getElementById('game_status');
+                const timerElement = document.getElementById('countdown_timer');
+                
+                statusElement.textContent = 'Game starting soon!';
+                timerElement.style.display = 'block';
+                
+                countdownTimer = setInterval(() => {
+                    timerElement.textContent = `Rolling in ${timeLeft}s`;
+                    timeLeft--;
+                    
+                    if (timeLeft < 0) {
+                        clearInterval(countdownTimer);
+                        rollJackpot();
+                    }
+                }, 1000);
+            }
+            
+            function rollJackpot() {
+                gameState = 'rolling';
+                
+                const statusElement = document.getElementById('game_status');
+                const timerElement = document.getElementById('countdown_timer');
+                const wheelElement = document.getElementById('jackpot_wheel');
+                
+                statusElement.textContent = 'Rolling...';
+                timerElement.style.display = 'none';
+                
+                // Calculate winner
+                const randomValue = Math.random() * jackpotTotal;
+                let currentSum = 0;
+                let winner = null;
+                
+                for (let player of jackpotPlayers) {
+                    currentSum += player.value;
+                    if (randomValue <= currentSum) {
+                        winner = player;
+                        break;
+                    }
+                }
+                
+                // Calculate winning angle
+                let winnerAngle = 0;
+                currentSum = 0;
+                for (let player of jackpotPlayers) {
+                    if (player === winner) {
+                        winnerAngle += (player.value / jackpotTotal) * 360 / 2;
+                        break;
+                    }
+                    winnerAngle += (player.value / jackpotTotal) * 360;
+                    currentSum += player.value;
+                }
+                
+                // Spin wheel with RustPot-style animation
+                const spinRotation = 1800 + (360 - winnerAngle); // 5 full rotations + position
+                const wheelElement = document.getElementById('jackpot_wheel');
+                const wheelImagesElement = document.getElementById('jackpot_wheel_images');
+                
+                if (wheelElement) {
+                    wheelElement.style.transition = 'transform 4s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                    wheelElement.style.transform = `rotate(${spinRotation}deg)`;
+                }
+                
+                if (wheelImagesElement) {
+                    wheelImagesElement.style.transition = 'transform 4s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                    wheelImagesElement.style.transform = `rotate(${spinRotation}deg)`;
+                }
+                
+                // Play sound
+                if (typeof jackpotroll_audio !== 'undefined') {
+                    jackpotroll_audio.play();
+                }
+                
+                // Show winner after animation
+                setTimeout(() => {
+                    gameState = 'finished';
+                    statusElement.innerHTML = `
+                        <div style="color: #4CAF50; font-size: 24px; font-weight: bold;">🎉 ${winner.username} wins $${(jackpotTotal / 100).toFixed(2)}! 🎉</div>
+                    `;
+                    
+                    if (typeof jackpotroll2_audio !== 'undefined') {
+                        jackpotroll2_audio.play();
+                    }
+                    
+                    // Reset game after 5 seconds
+                    setTimeout(() => {
+                        resetJackpot();
+                    }, 5000);
+                }, 4000);
+            }
+            
+            function resetJackpot() {
+                jackpotPlayers = [];
+                jackpotTotal = 0;
+                gameState = 'waiting';
+                
+                const wheelElement = document.getElementById('jackpot_wheel');
+                const wheelImagesElement = document.getElementById('jackpot_wheel_images');
+                const statusElement = document.getElementById('game_status');
+                const timerElement = document.getElementById('countdown_timer');
+                
+                if (wheelElement) {
+                    wheelElement.style.transition = 'none';
+                    wheelElement.style.transform = 'rotate(0deg)';
+                    setTimeout(() => {
+                        wheelElement.style.transition = 'transform 4s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                    }, 100);
+                }
+                
+                if (wheelImagesElement) {
+                    wheelImagesElement.style.transition = 'none';
+                    wheelImagesElement.style.transform = 'rotate(0deg)';
+                    setTimeout(() => {
+                        wheelImagesElement.style.transition = 'transform 4s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                    }, 100);
+                }
+                
+                if (statusElement) statusElement.textContent = 'Waiting for players to join...';
+                if (timerElement) timerElement.style.display = 'none';
+                
+                updateJackpotDisplay();
+            }
+            
+            function openJoinModal() {
+                // This would open the inventory modal to select items
+                alert('Join functionality would open inventory modal here');
+            }
+        </script>
+    </body>
+</html>
+
+\

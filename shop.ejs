@@ -1,0 +1,415 @@
+<style>
+		.shop-container {
+			display: flex;
+			width: 100vw;
+			height: 100vh;
+			background: radial-gradient(circle at center, #0e1a2a 0%, #0a101a 100%);
+			padding: 20px;
+			box-sizing: border-box;
+		}
+		.rewards-panel {
+			background: #16202a;
+			border: 3px solid #2a7fc4;
+			border-radius: 8px;
+			width: 370px;
+			margin-right: 24px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			padding: 0;
+			min-width: 320px;
+			max-width: 400px;
+			height: 100%;
+		}
+		.rewards-header {
+			background: #2a7fc4;
+			color: #fff;
+			font-size: 22px;
+			font-weight: 600;
+			text-align: center;
+			padding: 12px 0;
+			border-radius: 6px 6px 0 0;
+			width: 100%;
+			letter-spacing: 1px;
+		}
+		.rewards-balance {
+			color: #fff;
+			font-size: 26px;
+			margin-top: 40px;
+			margin-bottom: 16px;
+			text-align: center;
+		}
+		.rewards-selected {
+			color: #fff;
+			font-size: 18px;
+			margin-bottom: 32px;
+			text-align: center;
+		}
+		.rewards-actions {
+			margin-top: auto;
+			margin-bottom: 32px;
+			width: 90%;
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+		}
+		.rewards-actions button {
+			background: #2a7fc4;
+			color: #fff;
+			border: none;
+			border-radius: 6px;
+			font-size: 18px;
+			font-weight: 600;
+			padding: 16px 0;
+			cursor: pointer;
+			transition: background 0.2s;
+		}
+		.rewards-actions button:hover {
+			background: #185a8c;
+		}
+		.shop-panel {
+			flex: 1;
+			background: #1a232b;
+			border: 3px solid #2a7fc4;
+			border-radius: 8px;
+			display: flex;
+			flex-direction: column;
+			min-width: 600px;
+			overflow: hidden;
+		}
+		.shop-header {
+			background: #2a7fc4;
+			color: #fff;
+			font-size: 22px;
+			font-weight: 600;
+			text-align: center;
+			padding: 12px 0;
+			border-radius: 6px 6px 0 0;
+			letter-spacing: 1px;
+			position: relative;
+		}
+		.shop-toolbar {
+			display: flex;
+			align-items: center;
+			padding: 16px 24px 8px 24px;
+			background: #1a232b;
+			gap: 16px;
+		}
+		.shop-toolbar input[type="text"] {
+			flex: 1;
+			background: #10171d;
+			color: #fff;
+			border: 1px solid #2a7fc4;
+			border-radius: 6px;
+			font-size: 16px;
+			padding: 8px 12px;
+			outline: none;
+		}
+		.shop-grid {
+			flex: 1;
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+			gap: 16px;
+			padding: 16px 24px 24px 24px;
+			background: #1a232b;
+			overflow-y: auto;
+			border-radius: 0 0 8px 8px;
+		}
+		.shop-item {
+			background: #10171d;
+			border: 2px solid #2a7fc4;
+			border-radius: 8px;
+			min-height: 140px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			padding: 8px;
+			cursor: pointer;
+			transition: all 0.2s;
+			position: relative;
+		}
+		.shop-item:hover {
+			border-color: #4a9eff;
+			transform: translateY(-2px);
+		}
+		.shop-item.selected {
+			border-color: #4ade80;
+			background: #0f1f0f;
+		}
+		.shop-item img {
+			width: 60px;
+			height: 60px;
+			object-fit: contain;
+			margin-bottom: 8px;
+		}
+		.shop-item-name {
+			color: #fff;
+			font-size: 12px;
+			text-align: center;
+			margin-bottom: 4px;
+			line-height: 1.2;
+			max-height: 30px;
+			overflow: hidden;
+		}
+		.shop-item-price {
+			color: #4ade80;
+			font-size: 14px;
+			font-weight: 600;
+			margin-top: auto;
+		}
+		.shop-item-rarity {
+			position: absolute;
+			top: 4px;
+			right: 4px;
+			width: 8px;
+			height: 8px;
+			border-radius: 50%;
+		}
+		.rarity-common { background: #9ca3af; }
+		.rarity-uncommon { background: #10b981; }
+		.rarity-rare { background: #3b82f6; }
+		.rarity-epic { background: #8b5cf6; }
+		.rarity-legendary { background: #f59e0b; }
+		.rarity-mythical { background: #ef4444; }
+		.shop-item-placeholder {
+			background: #10171d;
+			border: 2px dashed #2a7fc4;
+			border-radius: 8px;
+			min-height: 120px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: #4a7fae;
+			font-size: 16px;
+			font-style: italic;
+			opacity: 0.7;
+			grid-column: 1 / -1;
+		}
+		.sync-status {
+			color: #4ade80;
+			font-size: 12px;
+			margin-top: 8px;
+			text-align: center;
+		}
+</style>
+
+<div class="shop-container">
+	<div class="rewards-panel">
+		<div class="rewards-header">Rewards</div>
+		<div class="rewards-balance" id="user-balance">Available $0.00</div>
+		<div class="rewards-selected" id="selected-total">Selected $0.00</div>
+		<div class="sync-status" id="sync-status">Loading...</div>
+		<div class="rewards-actions">
+			<button onclick="purchaseSelected()">Purchase Items</button>
+			<button onclick="window.location.href='/jackpot'">Jackpot Deposit</button>
+			<button onclick="window.location.href='/battles'">Create Battle</button>
+		</div>
+	</div>
+	<div class="shop-panel">
+		<div class="shop-header">Shop - Real Bot Inventory</div>
+		<div class="shop-toolbar">
+			<input type="text" id="search-input" placeholder="Search items..." oninput="filterItems()" />
+		</div>
+		<div class="shop-grid" id="shop-grid">
+			<div class="shop-item-placeholder">Loading items...</div>
+		</div>
+	</div>
+</div>
+
+<script>
+let shopItems = [];
+let selectedItems = [];
+let userBalance = 0;
+
+// Load shop items from Steam bot inventory
+async function loadShopItems() {
+	try {
+		const response = await fetch('/api/shop/items');
+		const result = await response.json();
+		
+		if (result.success && Array.isArray(result.items)) {
+			shopItems = result.items.map((item) => ({
+				id: item.id,
+				name: item.name || item.market_hash_name || 'Unknown Item',
+				price: Number(item.price) || 0,
+				image: item.image || item.image_url || null,
+				rarity: item.rarity || 'common'
+			}));
+		} else {
+			shopItems = [];
+		}
+		
+		displayItems(shopItems);
+		const syncStatus = document.getElementById('sync-status');
+		if (syncStatus) {
+			syncStatus.textContent = `${shopItems.length} items from bot`;
+			syncStatus.style.color = '#4ade80';
+		}
+	} catch (error) {
+		console.error('Error loading bot inventory:', error);
+		shopItems = [];
+		displayItems(shopItems);
+		const syncStatus = document.getElementById('sync-status');
+		if (syncStatus) {
+			syncStatus.textContent = 'Bot inventory unavailable';
+			syncStatus.style.color = '#ef4444';
+		}
+	}
+}
+
+// Display items in grid
+function displayItems(items) {
+	const grid = document.getElementById('shop-grid');
+	
+	if (items.length === 0) {
+		grid.innerHTML = '<div class="shop-item-placeholder">No items available</div>';
+		return;
+	}
+	
+	grid.innerHTML = items.map(item => `
+		<div class="shop-item" onclick="toggleItem('${item.id}')" data-id="${item.id}">
+			<div class="shop-item-rarity rarity-${item.rarity || 'common'}"></div>
+			<img src="${item.image || '/static/img/heads.png'}" alt="${item.name}" onerror="this.src='/static/img/heads.png'">
+			<div class="shop-item-name">${item.name}</div>
+			<div class="shop-item-price">$${(item.price / 100).toFixed(2)}</div>
+		</div>
+	`).join('');
+}
+
+// Filter items by search
+function filterItems() {
+	const searchTerm = document.getElementById('search-input').value.toLowerCase();
+	const filteredItems = shopItems.filter(item => 
+		item.name.toLowerCase().includes(searchTerm)
+	);
+	displayItems(filteredItems);
+}
+
+// Toggle item selection
+function toggleItem(itemId) {
+	const item = shopItems.find(i => i.id == itemId);
+	if (!item) return;
+	
+	const itemElement = document.querySelector(`[data-id="${itemId}"]`);
+	const selectedIndex = selectedItems.findIndex(i => i.id == itemId);
+	
+	if (selectedIndex > -1) {
+		// Remove from selection
+		selectedItems.splice(selectedIndex, 1);
+		itemElement.classList.remove('selected');
+	} else {
+		// Add to selection
+		selectedItems.push(item);
+		itemElement.classList.add('selected');
+	}
+	
+	updateSelectedTotal();
+}
+
+// Update selected total
+function updateSelectedTotal() {
+	const total = selectedItems.reduce((sum, item) => sum + item.price, 0);
+	document.getElementById('selected-total').textContent = `Selected $${(total / 100).toFixed(2)}`;
+}
+
+// Purchase selected items
+async function purchaseSelected() {
+	// Check if user is logged in first
+	if (userBalance === 0 && document.getElementById('user-balance').textContent.includes('log in')) {
+		if (confirm('You need to log in to make purchases. Redirect to Steam login?')) {
+			window.location.href = '/auth/steam';
+		}
+		return;
+	}
+	
+	if (selectedItems.length === 0) {
+		alert('Please select items to purchase');
+		return;
+	}
+	
+	const total = selectedItems.reduce((sum, item) => sum + item.price, 0);
+	
+	if (total > userBalance) {
+		alert('Insufficient balance');
+		return;
+	}
+	
+	try {
+		const response = await fetch('/api/shop/purchase', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ items: selectedItems, total })
+		});
+		
+		if (response.status === 401) {
+			if (confirm('Session expired. Please log in again.')) {
+				window.location.href = '/auth/steam';
+			}
+			return;
+		}
+		
+		const data = await response.json();
+		
+		if (data.success) {
+			alert('Purchase successful!');
+			userBalance = data.newBalance;
+			updateUserBalance();
+			selectedItems = [];
+			updateSelectedTotal();
+			loadShopItems(); // Refresh items
+			
+			// Clear selections
+			document.querySelectorAll('.shop-item.selected').forEach(el => {
+				el.classList.remove('selected');
+			});
+		} else {
+			alert('Purchase failed: ' + data.error);
+		}
+	} catch (error) {
+		console.error('Purchase error:', error);
+		alert('Purchase failed');
+	}
+}
+
+// Load user balance
+async function loadUserBalance() {
+	try {
+		const response = await fetch('/api/user');
+		const data = await response.json();
+		
+		if (data.data && data.data.logged_in) {
+			userBalance = data.data.balance || 0;
+			updateUserBalance();
+		} else {
+			// Show login prompt instead of auto-redirecting
+			document.getElementById('user-balance').textContent = 'Please log in';
+			document.getElementById('selected-total').textContent = 'Login required';
+			document.getElementById('sync-status').textContent = 'Not logged in';
+			document.getElementById('sync-status').style.color = '#f59e0b';
+			
+			// Disable purchase buttons
+			const buttons = document.querySelectorAll('.rewards-actions button');
+			buttons.forEach(btn => {
+				btn.disabled = true;
+				btn.style.opacity = '0.5';
+				btn.onclick = () => window.location.href = '/auth/steam';
+			});
+		}
+	} catch (error) {
+		console.error('Error loading user balance:', error);
+		document.getElementById('user-balance').textContent = 'Error loading balance';
+	}
+}
+
+// Update user balance display
+function updateUserBalance() {
+	document.getElementById('user-balance').textContent = `Available $${(userBalance / 100).toFixed(2)}`;
+}
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', () => {
+	// Initialize user balance only; shop item loading is disabled.
+	loadUserBalance();
+	loadShopItems();
+});
+</script>

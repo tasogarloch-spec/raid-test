@@ -1,0 +1,157 @@
+<% title = "RaidBet - Rust Jackpot & Battles"; %>
+
+<div class="landing-page">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-background">
+      <div class="shape shape1"></div>
+      <div class="shape shape2"></div>
+      <div class="shape shape3"></div>
+    </div>
+    <div class="container text-center hero-content">
+      <img src="/static/img/logo.png" alt="RaidBet Logo" class="hero-logo mb-4">
+      <h1 class="hero-title">Your Ultimate Rust Gambling Destination</h1>
+      <p class="hero-subtitle">Experience fair and thrilling Jackpot, Battles, and more.</p>
+      <div class="hero-buttons mt-4">
+        <a href="/battles" class="btn btn-primary btn-lg me-md-3 mb-3 mb-md-0">
+          <i class="fas fa-swords"></i> Enter Battles
+        </a>
+        <% if (!user) { %>
+          <a href="/auth/steam" class="btn btn-secondary btn-lg">
+            <i class="fab fa-steam"></i> Login with Steam
+          </a>
+        <% } else { %>
+          <a href="/profile" class="btn btn-secondary btn-lg">
+            <i class="fas fa-user"></i> View My Profile
+          </a>
+        <% } %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section container">
+    <div class="row">
+      <div class="col-md-4 text-center">
+        <div class="stat-item">
+          <i class="fas fa-users"></i>
+          <div class="stat-value" id="online-users">1,234</div>
+          <div class="stat-label">Users Online</div>
+        </div>
+      </div>
+      <div class="col-md-4 text-center">
+        <div class="stat-item">
+          <i class="fas fa-gamepad"></i>
+          <div class="stat-value" id="games-today">5,678</div>
+          <div class="stat-label">Games Played Today</div>
+        </div>
+      </div>
+      <div class="col-md-4 text-center">
+        <div class="stat-item">
+          <i class="fas fa-dollar-sign"></i>
+          <div class="stat-value" id="total-wagered">$1,234,567</div>
+          <div class="stat-label">Total Wagered</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features container">
+    <h2 class="section-title text-center">Our Games</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <a href="/jackpot" class="feature-card-link">
+          <div class="feature-card text-center">
+            <div class="feature-icon"><i class="fas fa-dice-d20"></i></div>
+            <h3 class="feature-title">Jackpot</h3>
+            <p>Deposit your skins and compete for a massive pot. High risk, high reward!</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a href="/battles" class="feature-card-link">
+          <div class="feature-card text-center">
+            <div class="feature-icon"><i class="fas fa-swords"></i></div>
+            <h3 class="feature-title">Battles</h3>
+            <p>Go head-to-head against other players in exciting skin battles.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a href="/upgrader" class="feature-card-link">
+          <div class="feature-card text-center">
+            <div class="feature-icon"><i class="fas fa-angle-double-up"></i></div>
+            <h3 class="feature-title">Upgrader</h3>
+            <p>Upgrade your low-tier skins into something much more valuable.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
+  .landing-page { padding-bottom: 50px; }
+  .hero { position: relative; padding: 120px 0; overflow: hidden; }
+  .hero-background { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+  .shape { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(220, 53, 69, 0.2) 0%, rgba(220, 53, 69, 0) 70%); animation: float 10s infinite ease-in-out; }
+  .shape1 { width: 400px; height: 400px; top: 10%; left: 15%; animation-duration: 12s; }
+  .shape2 { width: 300px; height: 300px; top: 50%; right: 10%; animation-duration: 8s; animation-delay: 2s; }
+  .shape3 { width: 200px; height: 200px; bottom: 5%; left: 30%; animation-duration: 15s; animation-delay: 4s; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-logo { width: 150px; height: auto; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4)); }
+  .hero-title { font-family: 'Baloo 2', cursive; font-size: 3.5rem; font-weight: 800; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,0.5); }
+  .hero-subtitle { font-size: 1.3rem; color: #a0a3b1; max-width: 600px; margin: 15px auto 0; }
+  .hero-buttons .btn { font-weight: 600; padding: 12px 30px; border-radius: 50px; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s ease; }
+  .hero-buttons .btn-primary { background: #dc3545; border-color: #dc3545; box-shadow: 0 4px 20px rgba(220, 53, 69, 0.3); }
+  .hero-buttons .btn-primary:hover { background: #c82333; border-color: #c82333; transform: translateY(-2px); box-shadow: 0 6px 25px rgba(220, 53, 69, 0.4); }
+  .hero-buttons .btn-secondary { background: transparent; border: 2px solid #444; color: #fff; }
+  .hero-buttons .btn-secondary:hover { background: #dc3545; border-color: #dc3545; color: #fff; }
+  .stats-section { padding: 60px 0; background: #22232e; border-radius: 15px; margin-top: -50px; position: relative; z-index: 2; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+  .stat-item i { font-size: 2.5rem; color: #dc3545; margin-bottom: 15px; }
+  .stat-value { font-size: 2.2rem; font-weight: 700; color: #fff; }
+  .stat-label { color: #a0a3b1; }
+  .features { padding-top: 80px; }
+  .section-title { font-family: 'Baloo 2', cursive; font-size: 2.5rem; color: #fff; margin-bottom: 40px; }
+  .feature-card-link { text-decoration: none; }
+  .feature-card { background: #2a2a3c; border-radius: 15px; padding: 30px; transition: all 0.3s ease; border: 1px solid #33354a; height: 100%; }
+  .feature-card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(220, 53, 69, 0.2); border-color: #dc3545; }
+  .feature-icon { font-size: 3rem; color: #dc3545; margin-bottom: 20px; }
+  .feature-title { font-family: 'Baloo 2', cursive; color: #fff; font-weight: 700; margin-bottom: 15px; font-size: 1.8rem; }
+  .feature-card p { color: #a0a3b1; }
+</style>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<script>
+  // Dummy script to animate stats
+  document.addEventListener('DOMContentLoaded', () => {
+    function animateValue(id, start, end, duration) {
+      const obj = document.getElementById(id);
+      if (!obj) return;
+      let startTimestamp = null;
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        const current = Math.floor(progress * (end - start) + start);
+        if (id === 'total-wagered') {
+          obj.innerHTML = '$' + current.toLocaleString();
+        } else {
+          obj.innerHTML = current.toLocaleString();
+        }
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        }
+      };
+      window.requestAnimationFrame(step);
+    }
+
+    animateValue("online-users", 0, 1234, 2000);
+    animateValue("games-today", 0, 5678, 2000);
+    animateValue("total-wagered", 0, 1234567, 2000);
+  });
+</script>

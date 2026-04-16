@@ -1,0 +1,27 @@
+{
+  "name": "rust-skins-api",
+  "version": "1.0.0",
+  "description": "RaidBet MVP server with Steam Rust inventory and market pricing support",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "start:inventory-api": "node rust-skins-api.js",
+    "dev:inventory-api": "nodemon rust-skins-api.js"
+  },
+  "dependencies": {
+    "axios": "^1.5.0",
+    "better-sqlite3": "^11.5.0",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.18.2",
+    "express-ejs-layouts": "^2.5.1",
+    "express-session": "^1.18.1",
+    "passport": "^0.7.0",
+    "passport-steam": "^1.0.18",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

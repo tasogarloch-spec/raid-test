@@ -1,0 +1,306 @@
+<% var title = "Admin Panel - RaidBet"; %>
+
+<div class="container-fluid py-4 text-light">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="admin-panel glassy">
+        <h3 class="text-center mb-4">🛠️ Admin Panel</h3>
+        
+        <!-- Add Balance Section -->
+        <div class="admin-section">
+          <h5>💰 Add Balance to User</h5>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Steam ID or Username</label>
+              <input type="text" class="form-control" id="steamid-input" placeholder="Username or 76561198000000000">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Amount ($)</label>
+              <input type="number" class="form-control" id="amount-input" placeholder="50.00" step="0.01">
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">&nbsp;</label>
+              <button class="btn btn-success w-100" onclick="addBalance()">Add</button>
+            </div>
+          </div>
+        </div>
+        
+        <hr class="my-4">
+        
+        <!-- Quick Actions -->
+        <div class="admin-section">
+          <h5>⚡ Quick Actions</h5>
+          <div class="row g-2">
+            <div class="col-md-3">
+              <button class="btn btn-info w-100" onclick="addBalanceToSelf(1000)">Add $10 to Self</button>
+            </div>
+            <div class="col-md-3">
+              <button class="btn btn-info w-100" onclick="addBalanceToSelf(5000)">Add $50 to Self</button>
+            </div>
+            <div class="col-md-3">
+              <button class="btn btn-info w-100" onclick="addBalanceToSelf(10000)">Add $100 to Self</button>
+            </div>
+            <div class="col-md-3">
+              <button class="btn btn-warning w-100" onclick="clearBattles()">Clear Battles</button>
+            </div>
+          </div>
+        </div>
+        
+        <hr class="my-4">
+        
+        <!-- User Info -->
+        <div class="admin-section">
+          <h5>👤 Current User Info</h5>
+          <div id="user-info" class="user-info-display">
+            Loading...
+          </div>
+        </div>
+        
+        <!-- Response Area -->
+        <div class="response-area mt-4" id="response-area" style="display: none;">
+          <div class="alert" id="response-message"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentUser = null;
+
+function loadUserInfo() {
+  fetch('/api/user')
+    .then(res => res.json())
+    .then(data => {
+      if (data.data && data.data.logged_in) {
+        currentUser = data.data;
+        document.getElementById('user-info').innerHTML = `
+          <div class="row">
+            <div class="col-md-6">
+              <strong>Steam ID:</strong> ${currentUser.steamid}<br>
+              <strong>Username:</strong> ${currentUser.username}<br>
+              <strong>Balance:</strong> $${(currentUser.balance / 100).toFixed(2)}
+            </div>
+            <div class="col-md-6">
+              <img src="${currentUser.avatar_url}" alt="Avatar" style="width: 64px; height: 64px; border-radius: 50%;">
+            </div>
+          </div>
+        `;
+        
+        // Pre-fill input with current username
+        document.getElementById('steamid-input').value = currentUser.username;
+      } else {
+        document.getElementById('user-info').innerHTML = '<div class="alert alert-warning">Not logged in</div>';
+      }
+    })
+    .catch(err => {
+      console.error('Failed to load user info:', err);
+      document.getElementById('user-info').innerHTML = '<div class="alert alert-danger">Failed to load user info</div>';
+    });
+}
+
+function addBalance() {
+  const input = document.getElementById('steamid-input').value.trim();
+  const amount = parseFloat(document.getElementById('amount-input').value);
+  
+  if (!input) {
+    showResponse('Please enter a Steam ID or username', 'danger');
+    return;
+  }
+  
+  if (!amount || amount <= 0) {
+    showResponse('Please enter a valid amount', 'danger');
+    return;
+  }
+  
+  const amountInCents = Math.round(amount * 100);
+  
+  // Determine if input is steamid or username
+  const issteamId = /^\d{17}$/.test(input);
+  const payload = issteamId 
+    ? { steamid: input, amount: amountInCents }
+    : { username: input, amount: amountInCents };
+  
+  fetch('/api/admin/add-balance', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      showResponse(`Successfully added $${amount.toFixed(2)} to user ${steamid}. New balance: $${(data.newBalance / 100).toFixed(2)}`, 'success');
+      document.getElementById('amount-input').value = '';
+      
+      // Refresh user info if it's the current user
+      if (currentUser && currentUser.steamid === steamid) {
+        setTimeout(loadUserInfo, 500);
+      }
+    } else {
+      showResponse('Failed to add balance: ' + (data.error || 'Unknown error'), 'danger');
+    }
+  })
+  .catch(err => {
+    console.error('Add balance error:', err);
+    showResponse('Failed to add balance', 'danger');
+  });
+}
+
+function addBalanceToSelf(amountInCents) {
+  if (!currentUser) {
+    showResponse('Not logged in', 'danger');
+    return;
+  }
+  
+  fetch('/api/admin/add-balance', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ steamid: currentUser.steamid, amount: amountInCents })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      showResponse(`Successfully added $${(amountInCents / 100).toFixed(2)} to your account. New balance: $${(data.newBalance / 100).toFixed(2)}`, 'success');
+      setTimeout(loadUserInfo, 500);
+    } else {
+      showResponse('Failed to add balance: ' + (data.error || 'Unknown error'), 'danger');
+    }
+  })
+  .catch(err => {
+    console.error('Add balance error:', err);
+    showResponse('Failed to add balance', 'danger');
+  });
+}
+
+function clearBattles() {
+  fetch('/api/clear-battles', { method: 'POST' })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        showResponse(`Cleared ${data.cleared} battles`, 'success');
+      } else {
+        showResponse('Failed to clear battles', 'danger');
+      }
+    })
+    .catch(err => {
+      console.error('Clear battles error:', err);
+      showResponse('Failed to clear battles', 'danger');
+    });
+}
+
+function showResponse(message, type) {
+  const responseArea = document.getElementById('response-area');
+  const responseMessage = document.getElementById('response-message');
+  
+  responseMessage.className = `alert alert-${type}`;
+  responseMessage.textContent = message;
+  responseArea.style.display = 'block';
+  
+  setTimeout(() => {
+    responseArea.style.display = 'none';
+  }, 5000);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  loadUserInfo();
+  
+  // Allow Enter key to submit
+  document.getElementById('amount-input').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      addBalance();
+    }
+  });
+});
+</script>
+
+<style>
+.admin-panel {
+  background: rgba(35,38,47,0.9);
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.admin-section {
+  margin-bottom: 1.5rem;
+}
+
+.admin-section h5 {
+  color: #fff;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.form-control {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  border-radius: 8px;
+}
+
+.form-control::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+.form-control:focus {
+  background: rgba(255,255,255,0.15);
+  border-color: #6a7fa7;
+  color: #fff;
+  box-shadow: 0 0 0 0.2rem rgba(106, 127, 167, 0.25);
+}
+
+.form-label {
+  color: #A0A3B1;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.btn {
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-success {
+  background: linear-gradient(90deg, #28a745, #20c997);
+  border: none;
+}
+
+.btn-info {
+  background: linear-gradient(90deg, #17a2b8, #138496);
+  border: none;
+}
+
+.btn-warning {
+  background: linear-gradient(90deg, #ffc107, #e0a800);
+  border: none;
+  color: #000;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.user-info-display {
+  background: rgba(255,255,255,0.05);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.response-area {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+hr {
+  border-color: rgba(255,255,255,0.1);
+}
+</style>

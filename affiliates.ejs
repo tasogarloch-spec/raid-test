@@ -1,0 +1,53 @@
+<% var title = "Affiliates - RaidBet"; %>
+<div class="container mt-5">
+  <div class="page-card mx-auto p-4">
+    <% if (user) { %>
+      <!-- Content for logged-in users -->
+      <h1 class="mb-3 text-center accent">Affiliate Program</h1>
+      <p class="text-center mb-4">
+        Share RaidBet with your friends and earn rewards! Create your referral code and start earning commission on their plays.
+      </p>
+      <div class="mb-4 text-center">
+        <h5>Your Referral Code:</h5>
+        <!-- Note: user.referral_code needs to be loaded from your database -->
+        <p class="fw-bold fs-4"><%= user.referral_code || "Not set yet" %></p>
+        <form method="POST" action="/affiliates">
+          <div class="input-group mb-3">
+            <input type="text" name="referral_code" class="form-control" placeholder="Enter your custom code" required>
+            <button type="submit" class="btn btn-green">Save</button>
+          </div>
+        </form>
+      </div>
+      <div class="info-box p-3">
+        <h5>How it works:</h5>
+        <ul>
+          <li>Share your referral link with friends.</li>
+          <li>They sign up and play on RaidBet.</li>
+          <li>You earn commission from their deposits!</li>
+        </ul>
+      </div>
+    <% } else { %>
+      <!-- Content for logged-out users -->
+      <div class="text-center">
+        <h1 class="mb-3 accent">Affiliate Program</h1>
+        <p>Please <a href="/auth/steam">log in with Steam</a> to access the affiliate program.</p>
+      </div>
+    <% } %>
+  </div>
+</div>
+<style>
+  .page-card {
+    max-width: 700px;
+    background: #2a2a3c;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+  }
+  .info-box {
+    background: #22232e;
+    border-radius: 15px;
+  }
+  .accent {
+    color: #e67a3c;
+    font-family: 'Baloo 2', cursive;
+  }
+</style>
